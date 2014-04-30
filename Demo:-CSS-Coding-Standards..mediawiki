@@ -459,18 +459,7 @@ If possible, group style sheet sections together by using comments. Separate sec
 Last updated February 7, 2014. Created by JohnAlbin on January 14, 2013.
 Edited by LewisNyman, hmmdinger, hass, echoz. [Log in to edit this page].
 
-===Table of Contents===
-[Whitespace](.#Whitespace)
-
-[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Comments|Comments]]
-
-[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Format|Format]]
-
-[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Miscellaneous|Miscellaneous]]
-
-[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Practical Example|Practical Example]]
-
-====Terminology====
+===Terminology===
 For those unfamiliar with CSS terminology, these are the concise terms used in these standards.
 <pre>
 selector {
@@ -503,6 +492,7 @@ For lines needing indenting, use 2 spaces for each level of indentation, the sam
 *In general, do NOT separate each ruleset by a blank line.
 *If a ruleset has a proceeding Doxygen-style or single-line-style comment that describes it, place a blank line before the comment.
 *If two rulesets have no interleaving blank line, they must be logically related. If they are not logically related to each other, add a blank line and a comment describing the second ruleset.
+<pre>
 /* A comment describing the ruleset. */
 .selector-1,
 .selector-2,
@@ -532,17 +522,22 @@ For lines needing indenting, use 2 spaces for each level of indentation, the sam
 .profile__picture {
   float: right; /* LTR */
 }
+</pre>
+
 ====Line endings====
 There MUST NOT be any whitespace (spaces or tabs) at the end of lines. This means blank lines should also not contain any spaces or tabs. Inconsistent trailing whitespace can add lines to diffs/patches and makes changes harder to notice.
 All text files should end with a single blank line. This makes git commits easier to read since it's clearer what is being changed when lines are added to the end of a file and it avoids the verbose \ No newline at end of file warning in patches.
 Files should be formatted with Unix line endings (a newline character, denoted as \n or LF), which is also the default in Mac OS X. Do not use Windows line endings (a carriage return plus a newline, denoted as \r\n or CRLF).
 Tip: configure your editor to “show invisibles”. This will allow you to eliminate end-of-line whitespace, eliminate unintended blank-line whitespace, and avoid polluting commits.
 Drupal 8 includes an EditorConfig file in its root directory to help maintain these whitespace conventions.
+
 ===Comments===
 Well commented code is extremely important. Take time to describe components, how they work, their limitations, and the way they are constructed. Don't leave others guessing as to the purpose of uncommon or non-obvious code.
 To stay consistent with the rest of Drupal's code base, we borrow some of the CSS comment styles from the Doxygen and comment formatting conventions for PHP files.
+
 ====File comments====
 Each file should start with a comment describing what the file does. For example:
+<pre>
 /**
 * @file
 * Short description describing the file.
@@ -550,9 +545,12 @@ Each file should start with a comment describing what the file does. For example
 * The first sentence of the long description starts here and continues on this
 * line for a while finally concluding here at the end of this paragraph.
 */
+</pre>
 Note that a blank line should follow a @file documentation block. And keep line-lengths to 80 columns, when possible. For more information, see the PHP file comment standards.
+
 ====Multi-line comments====
 When describing a ruleset or set of rulesets, any comment that requires 2 or more lines (wrapped to 80 characters) must follow the Doxygen comment style (also called a “docblock”).
+<pre>
 /**
 * Short description using Doxygen-style comment format.
 *
@@ -565,9 +563,12 @@ When describing a ruleset or set of rulesets, any comment that requires 2 or mor
 */
 .example-rule {
 }
+</pre>
 Place the comment on the line immediately above the ruleset (or rulesets) it describes. Place a blank line before the docblock comment. See the Doxygen and comment formatting conventionsfor more info.
+
 ====Single-line comments====
 When describing a property or ruleset, any comment that can be written inside the 80 character line length limit can use a simple CSS comment style.
+<pre>
 .example {
   /* Override the default margins. */
   margin: 0;
@@ -576,11 +577,14 @@ When describing a property or ruleset, any comment that can be written inside th
 .example--item {
   display: inline;
 }
+</pre>
 Place the comment on the line immediately above the property or ruleset it describes. The comment should be indented the same amount as the property or ruleset it describes.
 If the comment is describing a ruleset, place a blank line before the comment.
+
 ====Styling for Right-To-Left Languages====
 It is common for RTL language websites to have their designs flipped in the left/right direction. For direction specific property/values, add the comment /* LTR */ on the same line preceded by a single space. In Drupal 6 and 7, the inclusion of a separate RTL stylesheet is automated. In Drupal 8, follow with an additional ruleset containing the inverse property/values, beginning with the attribute selector [dir="rtl"].
-1.1.1.1.1.1	Example Rulesets for Drupal 6 and Drupal 7
+Example Rulesets for Drupal 6 and Drupal 7
+<pre>
 [example.css]
 .example-rule {
   float: left; /* LTR */
@@ -593,7 +597,9 @@ It is common for RTL language websites to have their designs flipped in the left
   margin-left: 1.5em;
   margin-right: 0;
 }
-1.1.1.1.1.2	Example Rulesets for Drupal 8
+</pre>
+Example Rulesets for Drupal 8
+<pre>
 [example.css]
 .example-rule {
   float: left; /* LTR */
@@ -605,23 +611,29 @@ It is common for RTL language websites to have their designs flipped in the left
   margin-left: 1.5em;
   margin-right: 0;
 }
+</pre>
 *when you use the keywords, 'left' or 'right' in a property, e.g. float: left;
 *where you use unequal margin, padding or borders on the sides of a box, e.g. margin-left: 1em; or padding: 0 0 0 2em;
 *where you specify the direction of the language, e.g. direction: ltr;
+
 ===Format===
 Our CSS formatting ensures the code is easy to read, easy to clearly comment, minimizes the chance of accidentally introducing errors, and results in useful Git diffs and blames.
+
 ====Rulesets====
 *Use one selector per line when a ruleset has a group of selectors separated by commas.
 *The opening brace ({) of a ruleset’s declaration block should be on the same line as the selector (or the same line as the last selector in a group of selectors.) The opening brace should include a single space before it.
 *Place the closing brace (}) of a ruleset in the same column as the first character in the selector of the ruleset.
 *Include one declaration per line in a declaration block.
 *Each declaration should be indented one level relative to its selector.
-1.1.1.1.1.3	Example Ruleset
+Example Ruleset
+<pre>
 .selector-alpha,
 .selector-beta {
   counter-reset: section;
   text-transform: small-caps;
 }
+</pre>
+
 ====Properties====
 *In a declaration, the property name should be immediately followed by a colon, then a single space, and then the property’s value.
 *Include a semi-colon at the end of all declarations, including the last declaration in a declaration block.
@@ -631,7 +643,8 @@ Our CSS formatting ensures the code is easy to read, easy to clearly comment, mi
 *Where allowed, avoid specifying units for zero-values, e.g. use margin: 0; instead of margin: 0px;.
 *Include a space after each comma in comma-separated property or function values.
 *Do not use spaces around the parentheses in a function, e.g. color: rgba(0, 0, 0, 0.8);
-1.1.1.1.1.4	Example Properties
+Example Properties
+<pre>
 display: block;	Basic syntax
 color: #fff
 color: #df7dcf	Use shorthand syntax for hexadecimal colors when possible
@@ -639,14 +652,17 @@ Always use lowercase
 font-family: "Frutiger Ultra"	Use double quotes instead of single quotes
 text-shadow: 0 0 2px #ddd	Do not attach units to zero-values
 color: rgba(0, 136, 18, 0.8)	Spaces MUST follow commas in property or function values
+</pre>
+
 ====Declaration order====
 The declarations in a ruleset should be ordered so that the purpose of the declaration block is most obvious. Clarity should be the guiding principle. We can help to achieve this goal by placing structurally important properties before others: positioning, box model, then other properties.
-1.	Positioning properties include: position, float, clear, top, right, bottom, left, direction, and z-index.
-2.	Box model properties include: display, [(max|min)-]height, [(max|min)-]width, margin, padding, border and their various longhand forms (margin-top, etc.) Plus box-sizing.
-3.	Other declarations.
+#Positioning properties include: position, float, clear, top, right, bottom, left, direction, and z-index.
+#Box model properties include: display, [(max|min)-]height, [(max|min)-]width, margin, padding, border and their various longhand forms (margin-top, etc.) Plus box-sizing.
+#Other declarations.
 Within each of the above groups, properties can be grouped alphabetically or grouped with like properties next to each other, e.g. putting font and text properties next to each other. Drupal’s coding standards are purposefully vague here because there is no consensus on this issue (as of 2013), but we respect each other’s abilities and preferences.
 Vendor prefixed properties should be directly before their non-prefixed version. This allows the official version of the property to override any inconsistencies in the vendor-prefixed versions once those browsers implement the official property. If browser bugs or cross-browser issues necessitate any deviation from this ordering, it should be clearly documented.
 Again, the order of properties are meant to reinforce the purpose of the ruleset. As such, it is much more important to add comments to the ruleset then to worry about property ordering.
+<pre>
 .selector {
   /* Positioning declarations */
   position: absolute;
@@ -664,13 +680,18 @@ Again, the order of properties are meant to reinforce the purpose of the ruleset
   font-family: sans-serif;
   font-size: 1.1em;
 }
+</pre>
 Tools like CSScomb may help with automating the order of properties.
+
 ====Exceptions and slight deviations====
 Large blocks of single declarations can use a slightly different, single-line format. In this case, a space should be included after the opening brace and before the closing brace.
+<pre>
 .selector-1 { width: 10%; }
 .selector-2 { width: 20%; }
 .selector-3 { width: 30%; }
+</pre>
 Long, comma-separated property values—such as collections of gradients or shadows—can be arranged across multiple lines in an effort to improve readability and produce more useful diffs.
+<pre>
 .selector {
   background-image:
     linear-gradient(#fff, #ccc),
@@ -679,23 +700,28 @@ Long, comma-separated property values—such as collections of gradients or shad
     1px 1px 1px #000,
     2px 2px 1px 1px #ccc inset;
 }
+</pre>
 ====Media Queries====
 Media queries should be written in the same style as ruleset. Any containing rulesets are indented by two spaces.
 *One space between the media feature and the value.
 *All values to be written in ems unless it is inappropriate.
 *Add the pixel value in a comment directly after the the opening brace.
+<pre>
 @media screen and (min-width: 28.125em) { /* 450px */
   #page {
     margin-left: 1.25em;
     margin-right: 1.25em;
   }
 }
+</pre>
 ===Miscellaneous===
 ====@charset statements====
 Character set statements (like @charset "UTF-8";) are only valid if they are at the very top of a CSS file. Since Drupal’s CSS aggregator combines multiple CSS files into one file, Drupal will strip all @charset statements so that the aggregated file remains valid CSS.
 This means CSS files MUST NOT include any @charset statements. The default encoding for CSS files is UTF-8. Any CSS comments or content property values MUST be encoded with UTF-8.
-===Practical example===
+
+===Practical Example===
 An example of various conventions.
+<pre>
 /**
 * @file
 * Layouts for this theme.
@@ -761,20 +787,19 @@ An example of various conventions.
 .cell--important {
   border-width: 4px;
 }
- 
+</pre> 
 ________________________________________
 
- 
-
 ==References==
-[http://google-styleguide.googlecode.com/svn/trunk/htmlcssguide.xml#CSS_Style_Rules]
 
-[http://make.wordpress.org/core/handbook/coding-standards/css/]
+[[http://google-styleguide.googlecode.com/svn/trunk/htmlcssguide.xml#CSS_Style_Rules]]
 
-[https://drupal.org/node/1887862]
+[[http://make.wordpress.org/core/handbook/coding-standards/css/]]
 
-[http://make.wordpress.org/core/handbook/coding-standards/javascript/]
+[[https://drupal.org/node/1887862]]
 
-[http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml]
+[[http://make.wordpress.org/core/handbook/coding-standards/javascript/]]
 
-[https://github.com/rwaldron/idiomatic.js/]
+[[http://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml]]
+
+[[https://github.com/rwaldron/idiomatic.js/]]
