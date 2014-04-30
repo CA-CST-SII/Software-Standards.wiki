@@ -70,13 +70,13 @@ When adding/extending functionality to an existing Project, a developer should b
 ==Programming Standards==
 ===About Code Uniformity===
 Whereas most developers are familiar with writing code that a compiler can interpret, this section may be read as a guide that focuses on helping developers adopt code Naming Conventions, Structure, and Documentation/Comments that will help other developers understand the purpose of existing code.  Typically it is much simpler for a developer to familiarize their self with new code that has naming conventions and formatting similar to their own.  
-4.2	Naming Conventions
-4.2.1	Naming Overview
+===Naming Conventions===
+====Naming Overview====
 In general, put every class in a separate file and name the file like the class name.  An exception to this would be private inner classes.  Class names typically describe the business entity that the class represents or the function or set of functionality the class provides.  This convention makes things much easier to follow and significantly lends to self-documenting code.  Class and file names should NOT include the company and/or project name (e.g. GDSSecurity, TDISPassport, etc.).  Although this may have made some small amount of sense for COM objects, the combination of appropriate module name selection and the namespace paradigm used throughout the .NET framework make this unnecessary.   An obvious exception to this would be Bridge or Adapter classes where the name denotes the systems being bridged (e.g., TDISFEPAdapter).
 
 For classes/files/methods keep your source code short, divide your code up into methods that are named such that their purpose is clear.  Unusually long classes/methods are sometimes cumbersome to name (not to mention read through) as they often perform multiple semi-atomic tasks.  This usually a good sign that some method and/or class refactoring is in order.
   
-4.2.2	Hungarian Notation
+====Hungarian Notation====
 Generally, the use of Hungarian notation in the naming objects/variables is considered poor practices in terms of modern programming standards.  
 
 Hungarian notation is a defined set of prefixes and suffixes, which are applied to names to reflect the type of the variable.  This style of naming was widely used in early Windows programming, but now is obsolete or at least should be considered deprecated.  Using Hungarian notation is not allowed if you follow this guide.
@@ -85,64 +85,64 @@ Instead modern standards call for names that denote usage rather than type.  In 
 
 One exception to this rule is UI code. All fields and variable names that contain UI elements such as a button should be suffixed with their type name without abbreviations. For example:
 
-System.Windows.Forms.Button cancelButton;
-System.Windows.Forms.TextBox firstNameTextBox;
+<code>System.Windows.Forms.Button cancelButton;</code>
+<code>System.Windows.Forms.TextBox firstNameTextBox;</code>
 
-
-4.2.3	Capitalization Styles
-4.2.3.1	Pascal Casing
-This convention capitalizes the first character of each word (e.g., StandardsAndGuidelines).
-4.2.3.2	Camel Casing
-This convention capitalizes the first character of each word except the first one (e.g. standardsAndGuidelines).
-4.2.3.3	Upper case
+====Capitalization Styles====
+=====Pascal Casing=====
+This convention capitalizes the first character of each word (e.g., <code>StandardsAndGuidelines</code>).
+=====Camel Casing=====
+This convention capitalizes the first character of each word except the first one (e.g. <code>standardsAndGuidelines</code>).
+=====Upper case=====
 Only use all upper case for identifiers if it consists of an abbreviation or acronym that is only a few characters long.  Longer identifiers should use Pascal Casing instead.
 
 For Example:
-
+<pre>
 public class Math
 {
 public const PI = ...
 public const E = ...
 public const FeigenBaumNumber = ...
 }
-4.2.4	Naming Guidelines
-4.2.4.1	Class Naming Guidelines
-•	Class names must be nouns or noun phrases.
-•	Use Pascal Casing.
-•	Do not use any class prefix.
-4.2.4.2	Interface Naming Guidelines
-•	Name interfaces with nouns or noun phrases or adjectives describing behavior. (Example IComponent or IEnumberable)
+</pre>
+====Naming Guidelines====
+=====Class Naming Guidelines=====
+*Class names must be nouns or noun phrases.
+*Use Pascal Casing.
+*Do not use any class prefix.
+=====Interface Naming Guidelines=====
+*Name interfaces with nouns or noun phrases or adjectives describing behavior. (Example IComponent or IEnumberable)
 •	Use Pascal Casing.
 •	Use I as prefix for the name, it is followed by a capital letter (first char of the interface name)
-4.2.4.3	Enum Naming Guidelines
+=====Enum Naming Guidelines=====
 •	Use Pascal Casing for enum value names and enum type names.
 •	Don’t prefix (or suffix) an enum type or enum values.
 •	Use singular names for enums.
-4.2.4.4	Static and Const Field Names
+=====Static and Const Field Names=====
 •	Name static fields with nouns, noun phrases or abbreviations for nouns
 •	Use Pascal Casing.
-4.2.4.5	Non- const Field /Member Variable Names
+=====Non- const Field /Member Variable Names=====
 •	Use descriptive names that, if done properly should be enough to indicate the variable meaning/usage and provide insight into the underlying type.
 •	Use an underscore “_” as a prefix for private and protected class member variables (declared at the top of the class above any constructors) so they can be easily identified and located.
 •	Use Camel Casing after the underscore.
-4.2.4.6	Method Names
+=====Method Names=====
 •	Name methods with verbs or verb phrases.
 •	Use Pascal Casing.
-4.2.4.7	Method Parameters and Local Variables
+=====Method Parameters and Local Variables=====
 •	Use descriptive names that, if done properly should be enough to indicate the variable meaning/usage and provide insight into the underlying type.
 •	Use Camel Casing.
-4.2.4.8	Property Names
+=====Property Names=====
 •	Name properties using nouns or noun phrases.
 •	Use Pascal Casing.
 •	Consider naming a property with the same name as the underlying class variable (without the underscore prefix).
-4.2.4.9	Event Names
+=====Event Names=====
 •	Name event handlers with the EventHandler suffix.
 •	Use two parameters named sender and e.
 •	Use Pascal Casing.
 •	Name event argument classes with the EventArgs suffix.
 •	Name event names that have a concept of pre and post using the present and past tense.
 •	Consider naming events using a verb.  Consider using the “On” prefix, e.g., OnStart.
-4.2.4.10	Capitalization summary
+=====Capitalization summary=====
 Type	Case	Notes
 Class/Struct	Pascal Casing	
 Interface	Pascal Casing	Start with I
@@ -157,11 +157,11 @@ Property	Pascal Casing
 Protected/Private Fields	Camel Casing	Start with “_” for class level
 Parameters/Local Variables 	Camel Casing	
 
-4.3	Code Structure
-4.3.1	Code Separation
-4.3.1.1	Separation Overview
+===Code Structure===
+====Code Separation====
+=====Separation Overview=====
 Imagine trying to read a book or a magazine article with no spaces between the words or any indentation and/or blank lines to set-off or separate paragraphs.  It becomes readily apparent just how powerful these simple formatting tools are in contributing to the flow and readability of the text.  Similarly, the proper usage of indentation, blank lines, and white spaces will vastly improve the flow and readability of source code. 
-4.3.1.2	Indentation
+=====Indentation=====
 An indentation standard using spaces never was achieved.  Some people like 2 spaces; some prefer 4 and others 8, or even more spaces.  For this reason it is better use tabs and we define the Tab as the standard indentation character.  Tab characters have some advantages:
 
 •	Everyone can set their own preferred indentation level
@@ -177,7 +177,7 @@ o	Source code within Constructors, Properties, Methods, etc. should be indented 
 o	Subordinate statements within conditional and flow statements should be indented one level (see Formatting Conditional/Flow Statements).
 •	If a declaration or statement continues onto subsequent lines the “wrapped” portion should be indented (see Wrapping Lines).
 
-4.3.1.3	Blank Lines
+=====Blank Lines=====
 Blank lines used within and between Methods, Properties, etc. improve readability.  They set off blocks of code that are logically related.
 
 Two blank lines should always be used between:
@@ -192,7 +192,7 @@ One blank line should always be used between:
 •	Local variables in a method and its first statement
 •	Logical sections inside a method to improve readability
 
-4.3.1.4	Spacing
+=====Spacing=====
 The following spacing rules should be followed:
 •	No space between a method name and the opening parenthesis "(".
 •	No space between the parentheses for methods with no params in the signature.
@@ -295,7 +295,7 @@ prevVariable = curVariable;
 Don't use:
 
 prevVariable=curVariable;
-4.3.2	Wrapping Lines
+====Wrapping Lines====
 When an expression will not fit on a single line, break it up according to these general principles:
 
 •	Break after a comma.
