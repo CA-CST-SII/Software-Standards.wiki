@@ -460,7 +460,7 @@ Last updated February 7, 2014. Created by JohnAlbin on January 14, 2013.
 Edited by LewisNyman, hmmdinger, hass, echoz. [Log in to edit this page].
 
 ===Table of Contents===
-[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#whitespace|Whitespace]]
+[Whitespace](.#Whitespace)
 
 [[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Comments|Comments]]
 
