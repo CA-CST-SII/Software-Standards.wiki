@@ -9,8 +9,8 @@ The language agnostic guide gives general guidelines applicable to many differen
 ## Children Pages
 [Consular Systems and Technology Division General Code Development Guidelines](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo: General Code Agnostic Quality Standards)
 
-[Consular Systems and Technology Division Java Code Development Guidelines](https://github.com/Johnny2136/Demo/wiki/Demo:-Genral-Java-Code-Standards)
+[Consular Systems and Technology Division Java Code Development Guidelines](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-Genral-Java-Code-Standards)
 
-[Consular Systems and Technology Division HTML Code Development Guidelines](https://github.com/Johnny2136/Demo/wiki/Demo%3A-HTML-Coding-Standards.)
+[Consular Systems and Technology Division HTML Code Development Guidelines](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-HTML-Coding-Standards.)
 
-[Consular Systems and Technology Division CSS Code Development Guidelines](https://github.com/Johnny2136/Demo/wiki/Demo%3A-CSS-Coding-Standards.)
+[Consular Systems and Technology Division CSS Code Development Guidelines](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.)
