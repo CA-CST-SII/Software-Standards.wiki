@@ -1,4 +1,4 @@
-1	Introduction
+==Introduction
 This document contains the C++ coding standards that the CA-CST development teams follow during the development of C++ code. 
 1.1	Purpose
 Coding standards help make sure that project code has a consistent structure and style. They are intended to make the code easier to read, understand, review and maintain.  They further reduce the complexity of the code.
