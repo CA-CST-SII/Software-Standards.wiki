@@ -460,15 +460,15 @@ Last updated February 7, 2014. Created by JohnAlbin on January 14, 2013.
 Edited by LewisNyman, hmmdinger, hass, echoz. [Log in to edit this page].
 
 ===Table of Contents===
-[[https://github.com/CA-CST-SII/Software-Standards/wiki/#whitespace|Whitespace]]
+[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#whitespace|Whitespace]]
 
-(https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Comments)[Comments]
+[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Comments|Comments]]
 
-(https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Format)[Format]
+[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Format|Format]]
 
-(https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Miscellaneous)[Miscellaneous]
+[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Miscellaneous|Miscellaneous]]
 
-(https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Practical Example)[Practical Example]
+[[https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.#Practical Example|Practical Example]]
 
 ====Terminology====
 For those unfamiliar with CSS terminology, these are the concise terms used in these standards.
