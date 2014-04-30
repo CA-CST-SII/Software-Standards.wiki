@@ -791,7 +791,7 @@ An example of various conventions.
 ________________________________________
 
 ==References==
-[{#head}|Top]
+[[#head|Top]]
 
 [[http://google-styleguide.googlecode.com/svn/trunk/htmlcssguide.xml#CSS_Style_Rules]]
 
