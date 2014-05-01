@@ -143,20 +143,32 @@ public class Math
 *Name event names that have a concept of pre and post using the present and past tense.
 *Consider naming events using a verb.  Consider using the “On” prefix, e.g., OnStart.
 =====Capitalization summary=====
-Type	Case	Notes
-Class/Struct	Pascal Casing	
-Interface	Pascal Casing	Start with I
-Enum values	Pascal Casing	
-Enum type	Pascal Casing	
-Events	Pascal Casing	
-Exception class	Pascal Casing	End with Exception
-Public Fields	Pascal Casing	
-Methods	Pascal Casing	
-Namespace	Pascal Casing	
-Property	Pascal Casing	
-Protected/Private Fields	Camel Casing	Start with “_” for class level
-Parameters/Local Variables 	Camel Casing	
-
+{| class="wikitable"style="color:#303030;" cellpadding="20"
+|+ style="caption-side:bottom; color:#0000CC;"|''Table 4.2.4.10 Capitalization Summary''
+|-
+! scope="col"| Type
+! scope="col"| Case
+! scope="col"| Notes
+|-
+| Class/Struct
+| Pascal Casing
+| 
+|-
+| Interface 
+| Pascal Casing
+| Start with I
+|-
+|Enum values	|Pascal Casing||-	
+|Enum type	|Pascal Casing||-	
+|Events	|Pascal Casing||-	
+|Exception class	|Pascal Casing	|End with Exception|-
+|Public Fields	|Pascal Casing||-	
+|Methods	|Pascal Casing	||-
+|Namespace	|Pascal Casing	||-
+|Property	|Pascal Casing	||-
+|Protected/Private Fields	|Camel Casing	|Start with “_” for class level|-
+|Parameters/Local Variables 	|Camel Casing
+|}
 ===Code Structure===
 ====Code Separation====
 =====Separation Overview=====
