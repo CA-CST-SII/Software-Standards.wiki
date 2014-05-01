@@ -86,7 +86,7 @@ Instead modern standards call for names that denote usage rather than type.  In 
 One exception to this rule is UI code. All fields and variable names that contain UI elements such as a button should be suffixed with their type name without abbreviations. For example:
 
 <pre>System.Windows.Forms.Button cancelButton;
-     System.Windows.Forms.TextBox firstNameTextBox;</pre>
+System.Windows.Forms.TextBox firstNameTextBox;</pre>
 
 ====Capitalization Styles====
 =====Pascal Casing=====
