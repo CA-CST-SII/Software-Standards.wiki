@@ -14,3 +14,5 @@ The language agnostic guide gives general guidelines applicable to many differen
 [Consular Systems and Technology Division HTML Code Development Guidelines](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-HTML-Coding-Standards.)
 
 [Consular Systems and Technology Division CSS Code Development Guidelines](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo:-CSS-Coding-Standards.)
+
+[Consular Systems and Technology Division Concept of Operations Guide](https://github.com/CA-CST-SII/Software-Standards/wiki/Demo-Concept-of-Operations.)
