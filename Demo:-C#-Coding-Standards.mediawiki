@@ -158,16 +158,45 @@ public class Math
 | Pascal Casing
 | Start with I
 |-
-|Enum values	|Pascal Casing||-	
-|Enum type	|Pascal Casing||-	
-|Events	|Pascal Casing||-	
-|Exception class	|Pascal Casing	|End with Exception|-
-|Public Fields	|Pascal Casing||-	
-|Methods	|Pascal Casing	||-
-|Namespace	|Pascal Casing	||-
-|Property	|Pascal Casing	||-
-|Protected/Private Fields	|Camel Casing	|Start with “_” for class level|-
-|Parameters/Local Variables 	|Camel Casing
+|Enum values	
+|Pascal Casing
+|
+|-	
+|Enum type	
+|Pascal Casing
+|
+|-	
+|Events	
+|Pascal Casing
+|
+|-	
+|Exception class	
+|Pascal Casing	
+|End with Exception
+|-
+|Public Fields	
+|Pascal Casing
+|
+|-	
+|Methods	
+|Pascal Casing	
+|
+|-
+|Namespace	
+|Pascal Casing	
+|
+|-
+|Property	
+|Pascal Casing	
+|
+|-
+|Protected/Private Fields	
+|Camel Casing	
+|Start with “_” for class level
+|-
+|Parameters/Local Variables 	
+|Camel Casing
+|
 |}
 ===Code Structure===
 ====Code Separation====
