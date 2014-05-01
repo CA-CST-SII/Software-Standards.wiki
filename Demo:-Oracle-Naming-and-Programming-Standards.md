@@ -1,11 +1,11 @@
-1	Introduction
-1.1	About the Guide
+==Introduction==
+===About the Guide===
 This document defines and describes Oracle schema naming and programming conventions as well as best practices to be followed by Apptis developers when developing Citizenship Systems products for the Department of State.
-1.2	Purpose
+===Purpose===
 It is expected that all Oracle programmers will adhere to these standards; existing code shall be retrofitted to meet the standards to whatever degree possible, as modifications to that code are required. 
-1.3	Document Updates
+===Document Updates===
 This document is part of the Citizenship Systems Process Asset Library (CS PAL).  Any changes to this document must be done in accordance with the PAL Change Management Process.  A Process Improvement Request (PIR) with recommended changes must be submitted in Rational ClearQuest (CQ).  The Software Engineering Process Group (SEPG) is responsible for reviewing and administering changes to this document.  The Enterprise Project Managers (PMs) are responsible for approving changes to this plan.
-2	Schema Object Naming Standards
+==Schema Object Naming Standards==
 
 Schema Object Naming Standards define how tables, columns, stored procedures, etc. are named.  A list of approved abbreviations or short names (e.g., APPL for Application; NUM for Number rather than NBR) are included here.  This list is maintained by the database development group as part of the schema object naming standard.
 
@@ -13,11 +13,11 @@ Object names will be English words and abbreviations, which convey meaning about
 
 General naming guidelines:
 
-•	Avoid using proprietary acronyms (GDSINC, SQL)
-•	Avoid using product-specific names, or names whose meaning is subject to change over time (Schema, DCN159)
-•	Use singular form for table names
-•	Never name an object with an ORACLE reserved word.
-•	All Objects must be 30 characters or less.
+*Avoid using proprietary acronyms (GDSINC, SQL)
+*Avoid using product-specific names, or names whose meaning is subject to change over time (Schema, DCN159)
+*Use singular form for table names
+*Never name an object with an ORACLE reserved word.
+*All Objects must be 30 characters or less.
 
 2.1	Approved Object Name Abbreviations
 
@@ -104,14 +104,14 @@ Procedures and Functions may be grouped by purpose or by the name of the entity 
 If entity names are not appropriate as a grouping prefix, the table-grouping prefixes in section 2.2 of this document can be used.
 3	Overall PL/SQL Programming Style
 Apply a consistent and effective coding style when writing code:
-•	Programs are more readable and maintainable
-•	This standard will be used by all developers on Apptis Citizenship Systems development teams.
+*Programs are more readable and maintainable
+*This standard will be used by all developers on Apptis Citizenship Systems development teams.
 Use UPPER case for reserved words and lower case to distinguish application-specific identifiers. 
 Follow these standards for the overall style:
-•	Indent to show the logical flow of your program. 
-•	Use white space to improve readability. 
-•	Use a consistent commenting style that is low in maintenance and high in readability. 
-•	Comment only to add value. 
+*Indent to show the logical flow of your program. 
+*Use white space to improve readability. 
+*Use a consistent commenting style that is low in maintenance and high in readability. 
+*Comment only to add value. 
 Use consistent formats for different constructs of the language, including SQL statements. Distinguish between the SQL syntax and your application constructs. Put all keywords to the left, and application elements to the right. 
  
 Visually separate the SQL reserved words which identify the separate clauses from the application-specific column and table names. The following table shows how to use right-alignment on the reserved words to create a vertical border between them and the rest of the SQL statement. 
@@ -199,7 +199,7 @@ Program variables are used as placeholders for the program execution. The exampl
 4.1.3	Package Variables - Scope
 When two variables are defined inside the package – one in the package specification and one inside the package body procedures, the precedence of the variables may be contrary to what you expected. This could potentially introduce several bugs into your program. Instead, follow a simple approach of naming the variables with a meaningful prefix:
 
-•	"g_" for global (outside any procedure of the package in the package specification).
+*"g_" for global (outside any procedure of the package in the package specification).
 4.1.4	Package Global Variables
 Global variables are used to store a value that is visible throughout the session (i.e. package variables that are referenced outside of the package). The variable value is set once and unless reset to a new value, the original value is seen by any program code in the session. To make sure you do not mix these variables in your normal processing, prefix the term "gv_" to it. 
 The practice of prefixing the global variables by "gv_" makes it possible to use this variable anywhere in the package as a true global variable. It can be set and referenced at any place inside the package – inside procedures or in the main body of the package. 
@@ -284,12 +284,12 @@ total_sales sales_amt%TYPE;
  
 4.2.1.2	Benefits of Anchoring
 Synchronize PL/SQL variables with database columns and rows. 
-•	If a variable or parameter does represent database information in your program, always use %TYPE or %ROWTYPE.
-•	Keeps your programs in synch with database structures without having to make code changes.
+*If a variable or parameter does represent database information in your program, always use %TYPE or %ROWTYPE.
+*Keeps your programs in synch with database structures without having to make code changes.
  
 Normalize/consolidate declarations of derived variables throughout your programs. 
-•	Make sure that all declarations of dollar amounts or entity names are consistent.
-•	Change one declaration and upgrade all others with recompilation.
+*Make sure that all declarations of dollar amounts or entity names are consistent.
+*Change one declaration and upgrade all others with recompilation.
 
 4.2.2	Use Meaningful Abbreviations for Table and Column Aliases
 The WHERE clause in the following SELECT is nearly indecipherable due to the aliases chosen: 
@@ -330,20 +330,20 @@ Never use a standalone procedure or function except for demos, tests and standal
 
 Packages:
 
-•	Break the dependency chain (no cascading invalidations when you install a new package body -- if you have procedures that call procedures -- compiling one will invalidate your database)
-•	Support encapsulation -- I will be allowed to write MODULAR, easy to understand code -- rather then MONOLITHIC, non-understandable procedures
-•	Increase namespace measurably.  package names have to be unique in a schema, but  can have many procedures across packages with the same name without colliding
-•	Support overloading
-•	Support session variables - when you need them
-•	Promote overall good coding techniques - stuff that lets you write code that is modular,
-•	Understandable, logically grouped together
+*Break the dependency chain (no cascading invalidations when you install a new package body -- if you have procedures that call procedures -- compiling one will invalidate your database)
+*Support encapsulation -- I will be allowed to write MODULAR, easy to understand code -- rather then MONOLITHIC, non-understandable procedures
+*Increase namespace measurably.  package names have to be unique in a schema, but  can have many procedures across packages with the same name without colliding
+*Support overloading
+*Support session variables - when you need them
+*Promote overall good coding techniques - stuff that lets you write code that is modular,
+*Understandable, logically grouped together
 
 5	Error Handling
 5.1	What is Error Handling in PL/SQL?
 PL/SQL provides a feature to handle the errors which occur in a PL/SQL Block known as exception Handling. Using appropriate Exception Handling we can test the code and avoid it from exiting abruptly. When an error occurs, a message which explains its cause is received. PL/SQL error/exception message consists of following parts:
-•	Type of Error/Exception
-•	An Error/Exception Code
-•	An error message 
+*Type of Error/Exception
+*An Error/Exception Code
+*An error message 
 
  
 5.2	Structure of Error/Exception Handling.
@@ -391,9 +391,9 @@ There are 3 types of errors/exceptions.
 System exceptions are automatically raised by Oracle, when a program violates a RDBMS rule. There are some system exceptions which are raised frequently, so they are pre-defined and given a name in Oracle which are known as Named System Exceptions. 
 Example: NO_DATA_FOUND and ZERO_DIVIDE are called Named System errors. 
 Named system errors/exceptions are: 
-•	Not Declared explicitly;
-•	Raised implicitly when a predefined Oracle error occurs;
-•	Caught by referencing the standard name within an exception-handling routine. 
+*Not Declared explicitly;
+*Raised implicitly when a predefined Oracle error occurs;
+*Caught by referencing the standard name within an exception-handling routine. 
 Exception Name	Reason	Error Number
 CURSOR_ALREADY_OPEN	When you open a cursor that is already open.	ORA-06511
 INVALID_CURSOR	When you perform an invalid operation on a cursor like closing a cursor, fetch data from a cursor that is not opened.	ORA-01001
@@ -416,9 +416,9 @@ There are two ways to handle un-named system errors/exceptions:
 You assign a name to un-named system errors using a Pragma called EXCEPTION_INIT 
 EXCEPTION_INIT associates a predefined Oracle error number to a programmer_defined exception name. 
 Rules to be followed to use un-named system exceptions are:
-•	They are raised implicitly. 
-•	If they are not handled in WHEN Others they must be handled explicitly. 
-•	To handle the exception explicitly, they must be declared using Pragma.
+*They are raised implicitly. 
+*If they are not handled in WHEN Others they must be handled explicitly. 
+*To handle the exception explicitly, they must be declared using Pragma.
 EXCEPTION_INIT as given above and handled referencing the user-defined exception name in the exception section. 
 The basic syntax to declare unnamed system exception using EXCEPTION_INIT is: 
 DECLARE 
@@ -450,9 +450,9 @@ END;
 5.3.3	User-defined Errors/Exceptions
 Apart from system errors we can explicitly define exceptions based on business rules. These are known as user-defined exceptions. 
 Steps to be followed to use user-defined exceptions: 
-•	They should be explicitly declared in the declaration section. 
-•	They should be explicitly raised in the Execution Section. 
-•	They should be handled by referencing the user-defined exception name in the exception section. 
+*They should be explicitly declared in the declaration section. 
+*They should be explicitly raised in the Execution Section. 
+*They should be handled by referencing the user-defined exception name in the exception section. 
 Example:  We can use the SCOTT schema product table and order_items table and SQL joins to explain a user-defined exception. If you need to create a business rule that if the total no of units of any particular product sold is more than 20, then it is a huge quantity and a special discount should be provided.
 DECLARE 
    huge_quantity EXCEPTION; 
@@ -494,14 +494,14 @@ Whenever a message is displayed using RAISE_APPLICATION_ERROR, all previous tran
 RAISE_APPLICATION_ERROR raises an exception but does not handle it. 
 
 RAISE_APPLICATION_ERROR is used for the following reasons:
-•	To create a unique id for an user-defined exception; or
-•	To make the user-defined exception look like an Oracle error. 
+*To create a unique id for an user-defined exception; or
+*To make the user-defined exception look like an Oracle error. 
 
 The Basic Syntax to use this built-in procedure is: 
 RAISE_APPLICATION_ERROR (error_number, error_message); 
 
-•	The Error number must be between -20000 and -20999.
-•	The Error_message is the message you want to display when the error occurs. 
+*The Error number must be between -20000 and -20999.
+*The Error_message is the message you want to display when the error occurs. 
 
  
 Steps to be followed to use RAISE_APPLICATION_ERROR procedure: 
@@ -635,14 +635,14 @@ Coding standards and guideline are mostly about packages. Developers should cent
 
 The set of "best practices" for package design and usage highlighted as follows:
  
-•	Don't declare data in the package specification. Instead, "hide" it in the package body and build "get and set" programs to retrieve the data and change it. This way, you retain control over the data and also retain the flexibility to change your implementation without affecting the programs which rely on that data.
-•	Build toggles, configurable options into the packages, such as a “local” debug mechanism, which you can easily turn-on or off. This way, other user of your package can modify the behavior of programs inside the package without having to change their own code. 
-•	Avoid writing repetitive code inside the package bodies. This is a particular danger when you overload multiple programs with the same name. Often the implementation of each of these programs is very similar. You will be tempted to simply cut and paste and then make the necessary changes. However, you will be much better off if you take the time to create a private program in the package which incorporates all common elements, and then have each overloaded program call that program. 
-•	Spend as much time as you can in your package specifications. Hold off on building your bodies until you have tested your interfaces (as defined by the specifications) by building compliable programs which touch on as many different packages as possible. 
-•	Be prepared to work in and enhance multiple packages simultaneously. For an instance, you are building a package to maintain orders and that you run into a need for a function to parse a string. If your string package does not yet have this functionality, stop your work in the orders package and enhance the string package. Do Unit-Test your generic function before deploy it in the orders package. Follow this disciplined approach to modularization and you will continually build up your toolbox of reusable utilities. 
-•	Always keep your package specifications in separate files from your package bodies. If you change your body but not your specification, then a recompile only of the body will not invalidate any programs referencing the package. 
-•	Compile all of the package specifications for your application before any of your bodies. That way, you will have minimized the chance that you will run into any unresolved or (seemingly) circular references. 
-•	Encapsulate access to the data structures within packages. Recommend, for example, that you never repeat a line of SQL in your application; that all SQL statements be hidden behind a package interface; and that most developers never write any SQL at all. They can simply call the appropriate package procedure or function, or open the appropriate package cursor. If they don't find what they need, they can ask the owner/original developer of the package to add or change an element. 
+*Don't declare data in the package specification. Instead, "hide" it in the package body and build "get and set" programs to retrieve the data and change it. This way, you retain control over the data and also retain the flexibility to change your implementation without affecting the programs which rely on that data.
+*Build toggles, configurable options into the packages, such as a “local” debug mechanism, which you can easily turn-on or off. This way, other user of your package can modify the behavior of programs inside the package without having to change their own code. 
+*Avoid writing repetitive code inside the package bodies. This is a particular danger when you overload multiple programs with the same name. Often the implementation of each of these programs is very similar. You will be tempted to simply cut and paste and then make the necessary changes. However, you will be much better off if you take the time to create a private program in the package which incorporates all common elements, and then have each overloaded program call that program. 
+*Spend as much time as you can in your package specifications. Hold off on building your bodies until you have tested your interfaces (as defined by the specifications) by building compliable programs which touch on as many different packages as possible. 
+*Be prepared to work in and enhance multiple packages simultaneously. For an instance, you are building a package to maintain orders and that you run into a need for a function to parse a string. If your string package does not yet have this functionality, stop your work in the orders package and enhance the string package. Do Unit-Test your generic function before deploy it in the orders package. Follow this disciplined approach to modularization and you will continually build up your toolbox of reusable utilities. 
+*Always keep your package specifications in separate files from your package bodies. If you change your body but not your specification, then a recompile only of the body will not invalidate any programs referencing the package. 
+*Compile all of the package specifications for your application before any of your bodies. That way, you will have minimized the chance that you will run into any unresolved or (seemingly) circular references. 
+*Encapsulate access to the data structures within packages. Recommend, for example, that you never repeat a line of SQL in your application; that all SQL statements be hidden behind a package interface; and that most developers never write any SQL at all. They can simply call the appropriate package procedure or function, or open the appropriate package cursor. If they don't find what they need, they can ask the owner/original developer of the package to add or change an element. 
 
 The above suggestions will have the greatest impact on the applications, but it is also among the most difficult to implement.  To accomplish this goal, always execute SQL statements through a procedural interface. You will want to generate packages automatically for a table or view. This is the only way to obtain the consistency and code quality required for this segment of the application code. By the time this second edition is published, developer should be able to choose from several different package generators; or developer can also build their own.
  
@@ -650,25 +650,25 @@ The above suggestions will have the greatest impact on the applications, but it 
 8	Structured Code and Other Best Practices
 Following are the most common guidelines in summary, which will ensure you to end up with programs which are easier to maintain and enhance: 
 
-•	Never exit from a FOR loop (numeric or cursor) with an EXIT or RETURN statement. A FOR loop is a promise: The code will iterate from the starting to the ending value and will then stop execution. 
-•	Never exit from a WHILE loop with an EXIT or RETURN statement. Rely solely on the WHILE loop condition to terminate the loop. 
-•	Ensure that a function has a single successful RETURN statement as the last line of the executable section. Normally, each exception handler in a function would also return a value. 
-•	Don't let functions have OUT or IN OUT parameters. The function should only return values through the RETURN clause. 
-•	Make sure that the name of a function describes the value being returned (noun structure, as in "total_compensation"). The name of a procedure should describe the actions taken (verb-noun structure, as in "calculate_totals"). 
-•	Never declare the FOR loop index (either an integer or a record). This is done for you implicitly by the PL/SQL runtime engine. 
-•	Do not use exceptions to perform branching logic. When you define your own exceptions, these should describe error situations only. 
-•	When you use the ELSIF statement, make sure that each of the clauses is mutually exclusive. Watch out especially for logic like "sal BETWEEN 1 and 10000" and "sal BETWEEN 10000 and 20000." 
-•	Remove all hardcoded "magic values" from your programs and replace them with named constants or functions defined in packages. 
-•	Do not "SELECT COUNT(*)" from a table unless you really need to know the total number of "hits." If you only need to know whether there is more than one match, simply fetch twice with an explicit cursor. 
-•	Do not use the names of tables or columns for variable names. This can cause compile errors. It can also result in unpredictable behavior inside SQL statements in your PL/SQL code. You could end up something like:
+*Never exit from a FOR loop (numeric or cursor) with an EXIT or RETURN statement. A FOR loop is a promise: The code will iterate from the starting to the ending value and will then stop execution. 
+*Never exit from a WHILE loop with an EXIT or RETURN statement. Rely solely on the WHILE loop condition to terminate the loop. 
+*Ensure that a function has a single successful RETURN statement as the last line of the executable section. Normally, each exception handler in a function would also return a value. 
+*Don't let functions have OUT or IN OUT parameters. The function should only return values through the RETURN clause. 
+*Make sure that the name of a function describes the value being returned (noun structure, as in "total_compensation"). The name of a procedure should describe the actions taken (verb-noun structure, as in "calculate_totals"). 
+*Never declare the FOR loop index (either an integer or a record). This is done for you implicitly by the PL/SQL runtime engine. 
+*Do not use exceptions to perform branching logic. When you define your own exceptions, these should describe error situations only. 
+*When you use the ELSIF statement, make sure that each of the clauses is mutually exclusive. Watch out especially for logic like "sal BETWEEN 1 and 10000" and "sal BETWEEN 10000 and 20000." 
+*Remove all hardcoded "magic values" from your programs and replace them with named constants or functions defined in packages. 
+*Do not "SELECT COUNT(*)" from a table unless you really need to know the total number of "hits." If you only need to know whether there is more than one match, simply fetch twice with an explicit cursor. 
+*Do not use the names of tables or columns for variable names. This can cause compile errors. It can also result in unpredictable behavior inside SQL statements in your PL/SQL code. You could end up something like:
 …
 WHERE regcd = regcd
 
  
 Needless to say, this caused many headaches. If just simply changed to the global reference to gv_regcd, you would have avoided all such problems.
 
-•	Set as a rule that individual developers never write their own exception-handling code, never use the pragmatic EXCEPTION_INIT to assign names to error numbers, and never call RAISE_APPLICATION_ERROR with hardcoded numbers and text. Instead, consolidate exception handling programs into a single package, and predefine all application-specific exceptions in their appropriate packages. Build generic handler programs that, most importantly, hide the way you record exceptions in a log. Individual handler sections of code should never expose the particular implementation, such as an INSERT into a table. 
-•	Never write implicit cursors (in other words, never use the SELECT INTO syntax). Instead, always declare explicit cursors. This will improve coding productivity, and you will have SQL which is more likely (and able) to be reused. 
+*Set as a rule that individual developers never write their own exception-handling code, never use the pragmatic EXCEPTION_INIT to assign names to error numbers, and never call RAISE_APPLICATION_ERROR with hardcoded numbers and text. Instead, consolidate exception handling programs into a single package, and predefine all application-specific exceptions in their appropriate packages. Build generic handler programs that, most importantly, hide the way you record exceptions in a log. Individual handler sections of code should never expose the particular implementation, such as an INSERT into a table. 
+*Never write implicit cursors (in other words, never use the SELECT INTO syntax). Instead, always declare explicit cursors. This will improve coding productivity, and you will have SQL which is more likely (and able) to be reused. 
  
 9	Package and Procedures Template
 
