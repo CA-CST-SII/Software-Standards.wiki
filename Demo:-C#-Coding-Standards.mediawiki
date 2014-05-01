@@ -423,7 +423,7 @@ Note: If you initialize a dialog try to use the using statement:
 <pre>
 using( OpenFileDialog openFileDialog = new OpenFileDialog() )
 {
-...
+    ...
 }
 </pre>
 
@@ -435,38 +435,37 @@ For example:
 <pre>
 class BoundedCounter : CounterBase, ICounter
 {
-int _upperBound;
-int _lowerBound;
-int _countStart;
+    int _upperBound;
+    int _lowerBound;
+    int _countStart;
 		
-public MySample( int countStart, int upperBound, 
-int lowerBound )
-{
-_countStart = countStart;
-_upperBound = upperBound;
-_lowerBound = lowerBound;
-}
+    public MySample( int countStart, int upperBound, 
+        int lowerBound )
+    {
+        _countStart = countStart;
+        _upperBound = upperBound;
+        _lowerBound = lowerBound;
+    }
 
-void Increment()
-{
+    void Increment()
+    {
 	if( _countStart < upperBound )
 	{
-CounterBase.Increment();
-			}
-}
+             CounterBase.Increment();
+	}
+    }
 
-void Decrement()
-{
+    void Decrement()
+    {
 	if( _countStart > lowerBound )
 	{
-// Call the base class decrement
-			}
-}
-
-void EmptyMethod()
-{
+              // Call the base class decrement
+	}
+    }
+    void EmptyMethod()
+    {
 	// How’d I end up here?
-}
+    }
 }
 </pre>
 For a brace placement example see the Brace Example.
@@ -477,35 +476,33 @@ The if, if-else and else-if else statements should be formatted as follows:
 <pre>
 if( condition )
 {
-DoSomething();
-...
+    DoSomething();
+    ...
 }
-
 if( condition )
 {
-DoSomething();
-...
+    DoSomething();
+    ...
 }
 else
 {
-DoSomethingOther();
-...
+    DoSomethingOther();
+    ...
 }
-
 if( condition )
 {
-DoSomething();
-...
+    DoSomething();
+    ...
 }
 else if( condition )
 {
-DoSomethingOther();
-...
+    DoSomethingOther();
+    ...
 }
 else
 {
-DoSomethingOtherAgain();
-...
+    DoSomethingOtherAgain();
+    ...
 }
 </pre>
 Note: Generally use brackets even if there is only one statement in condition.
@@ -527,7 +524,7 @@ A foreach should look like:
 <pre>
 foreach( int i in IntList )
 {
-...
+    ...
 }
 </pre>
 Note: Generally use brackets even if there is only one statement in the loop.
@@ -536,7 +533,7 @@ A while statement should be written as follows:
 <pre>
 while( condition )
 {
-...
+    ...
 }
 </pre>
 Note: Generally use brackets even if there is only one statement in the loop.
@@ -549,7 +546,7 @@ A do-while statement should have the following form:
 <pre>
 do
 {
-...
+    ...
 } 
 while( condition );
 </pre>
@@ -559,15 +556,15 @@ A switch statement should be of following form:
 <pre>
 switch( condition )
 {
-case A:
-...
-break;
-case B:
-...
-break;
-default:
-...
-break;
+    case A:
+        ...
+        break;
+    case B:
+        ...
+        break;
+    default:
+        ...
+        break;
 }
 </pre>
 
@@ -576,7 +573,7 @@ A try-catch statement should follow this form:
 <pre>
 try
 {
-...
+    ...
 }
 catch( Exception ) 
 {
@@ -589,26 +586,26 @@ Or
 <pre>
 try
 {
-...
+    ...
 }
 catch( Exception e )
 {
-...
+    ...
 }
 </pre>
 Or
 <pre>
 try
 {
-...
+    ...
 }
 catch( Exception e )
 {
-...
+    ...
 }
 finally
 {
-...
+    ...
 }
 </pre>
 ====Implementing Structure Standards====
@@ -632,7 +629,7 @@ Don’t use magic numbers, i.e. place constant numerical values directly into th
 <pre>
 public class MyMath
 {
-public const double PI = 3.14159...
+    public const double PI = 3.14159...
 }
 </pre>
 ==Code Examples==
@@ -640,41 +637,40 @@ public const double PI = 3.14159...
 <pre>
 namespace ShowMeTheBracket
 {
-public enum Test
-{
-TestMe,
-TestYou
-}
+    public enum Test
+    {
+        TestMe,
+        TestYou
+    }
 
-public class TestMeClass
-{
-Test _test;
+    public class TestMeClass
+    {
+        Test _test;
 
-public Test Test
-{
-get
-{
-return _test;
-}
+        public Test Test
+    {
+            get
+            {
+                return _test;
+            }
+            set
+            {
+                _test = value;
+            }
+        }
 
-set
-{
-_test = value;
-}
-}
-
-void DoSomething()
-{
-if( _test == Test.TestMe )
-{
-//...stuff gets done
-}
-else
-{
-//...other stuff gets done
-}
-}
-}
+        void DoSomething()
+        {
+            if( _test == Test.TestMe )
+            {
+                //...stuff gets done
+            }
+            else
+            {
+                //...other stuff gets done
+            }
+        }
+    }
 }
 </pre>
 Brackets should begin on a new line after:
@@ -689,25 +685,25 @@ Instead of:
 <pre>
 for( int i = 1; i < num; i++ )
 {
-meetsCriteria[i] = true;
+    meetsCriteria[i] = true;
 }
 			
 for( int i = 2; i < num / 2; i++ )
 {
-int j = i + i;
-while( j <= num )
-{
-meetsCriteria[j] = false;
-j += i;
-}
+    int j = i + i;
+    while( j <= num )
+    {
+        meetsCriteria[j] = false;
+        j += i;
+    }
 }
 	
 for( int i = 0; i < num; i++ )
 {
-if( meetsCriteria[i] )
-{
-Console.WriteLine( i + " meets criteria" );
-}
+    if( meetsCriteria[i] )
+    {
+        Console.WriteLine( i + " meets criteria" );
+    }
 }
 </pre>
 
@@ -716,27 +712,27 @@ Try intelligent naming:
 for( int primeCandidate = 1; primeCandidate < candidateLimit; 
 primeCandidate++ )
 {
-_isPrime[primeCandidate] = true;
+    _isPrime[primeCandidate] = true;
 }
 
 for( int factor = 2; factor < candidateLimit / 2; factor++ )
 {
-int factorableNumber = factor + factor;
+    int factorableNumber = factor + factor;
 
-while( factorableNumber <= candidateLimit )
-{
-_isPrime[factorableNumber] = false;
-factorableNumber += factor;
-}
+    while( factorableNumber <= candidateLimit )
+    {
+        _isPrime[factorableNumber] = false;
+        factorableNumber += factor;
+    }
 }
 
 for( int primeCandidate = 0; primeCandidate < candidateLimit; 
 primeCandidate++ )
 {
-if( _isPrime[primeCandidate] )
-{
-Console.WriteLine( primeCandidate + " is prime." );
-}
+    if( _isPrime[primeCandidate] )
+    {
+        Console.WriteLine( primeCandidate + " is prime." );
+    }
 }
 </pre>
 Note: Indexer variables are generally named i,j,k, etc.  But in cases like this, it may make sense to reconsider this rule.  In general, when the same counters or indexers are reused or can provide insight into the functionality, give them meaningful names.
@@ -775,9 +771,9 @@ Tags fall into two categories:
 *Documentation items
 *Formatting/Referencing
 
-The first category contains tags like <summary>, <param> or <exception>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
+The first category contains tags like <pre><summary>, <param> or <exception></pre>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
 
-The latter category governs the layout of the documentation, using tags such as "<code>", "<list>" or "<para>".
+The latter category governs the layout of the documentation, using tags such as <pre><code>, <list> or <para></pre>.
 
 For a more complete explanation of XML comments see the Microsoft .NET framework SDK documentation.
 
