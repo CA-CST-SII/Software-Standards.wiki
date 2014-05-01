@@ -112,36 +112,36 @@ public const FeigenBaumNumber = ...
 *Do not use any class prefix.
 =====Interface Naming Guidelines=====
 *Name interfaces with nouns or noun phrases or adjectives describing behavior. (Example IComponent or IEnumberable)
-•	Use Pascal Casing.
-•	Use I as prefix for the name, it is followed by a capital letter (first char of the interface name)
+*Use Pascal Casing.
+*Use I as prefix for the name, it is followed by a capital letter (first char of the interface name)
 =====Enum Naming Guidelines=====
-•	Use Pascal Casing for enum value names and enum type names.
-•	Don’t prefix (or suffix) an enum type or enum values.
-•	Use singular names for enums.
+*Use Pascal Casing for enum value names and enum type names.
+*Don’t prefix (or suffix) an enum type or enum values.
+*Use singular names for enums.
 =====Static and Const Field Names=====
-•	Name static fields with nouns, noun phrases or abbreviations for nouns
-•	Use Pascal Casing.
+*Name static fields with nouns, noun phrases or abbreviations for nouns
+*Use Pascal Casing.
 =====Non- const Field /Member Variable Names=====
-•	Use descriptive names that, if done properly should be enough to indicate the variable meaning/usage and provide insight into the underlying type.
-•	Use an underscore “_” as a prefix for private and protected class member variables (declared at the top of the class above any constructors) so they can be easily identified and located.
-•	Use Camel Casing after the underscore.
+*Use descriptive names that, if done properly should be enough to indicate the variable meaning/usage and provide insight into the underlying type.
+*Use an underscore “_” as a prefix for private and protected class member variables (declared at the top of the class above any constructors) so they can be easily identified and located.
+*Use Camel Casing after the underscore.
 =====Method Names=====
-•	Name methods with verbs or verb phrases.
-•	Use Pascal Casing.
+*Name methods with verbs or verb phrases.
+*Use Pascal Casing.
 =====Method Parameters and Local Variables=====
-•	Use descriptive names that, if done properly should be enough to indicate the variable meaning/usage and provide insight into the underlying type.
-•	Use Camel Casing.
+*Use descriptive names that, if done properly should be enough to indicate the variable meaning/usage and provide insight into the underlying type.
+*Use Camel Casing.
 =====Property Names=====
-•	Name properties using nouns or noun phrases.
-•	Use Pascal Casing.
-•	Consider naming a property with the same name as the underlying class variable (without the underscore prefix).
+*Name properties using nouns or noun phrases.
+*Use Pascal Casing.
+*Consider naming a property with the same name as the underlying class variable (without the underscore prefix).
 =====Event Names=====
-•	Name event handlers with the EventHandler suffix.
-•	Use two parameters named sender and e.
-•	Use Pascal Casing.
-•	Name event argument classes with the EventArgs suffix.
-•	Name event names that have a concept of pre and post using the present and past tense.
-•	Consider naming events using a verb.  Consider using the “On” prefix, e.g., OnStart.
+*Name event handlers with the EventHandler suffix.
+*Use two parameters named sender and e.
+*Use Pascal Casing.
+*Name event argument classes with the EventArgs suffix.
+*Name event names that have a concept of pre and post using the present and past tense.
+*Consider naming events using a verb.  Consider using the “On” prefix, e.g., OnStart.
 =====Capitalization summary=====
 Type	Case	Notes
 Class/Struct	Pascal Casing	
@@ -164,93 +164,93 @@ Imagine trying to read a book or a magazine article with no spaces between the w
 =====Indentation=====
 An indentation standard using spaces never was achieved.  Some people like 2 spaces; some prefer 4 and others 8, or even more spaces.  For this reason it is better use tabs and we define the Tab as the standard indentation character.  Tab characters have some advantages:
 
-•	Everyone can set their own preferred indentation level
-•	It is only 1 keystroke and not 2, 4, or 8…and will therefore reduce typing (even with “smart indenting” you have to set the indentation manually sometimes, or take it back or whatever).
-•	If you want to increase the indentation (or decrease), mark one block and increase the indent level with Tab with Shift-Tab you decrease the indentation. This is true for almost any text editor.
+*Everyone can set their own preferred indentation level
+*It is only 1 keystroke and not 2, 4, or 8…and will therefore reduce typing (even with “smart indenting” you have to set the indentation manually sometimes, or take it back or whatever).
+*If you want to increase the indentation (or decrease), mark one block and increase the indent level with Tab with Shift-Tab you decrease the indentation. This is true for almost any text editor.
 
 Indentation should be used in the following manner:
 
-•	Subordinate scopes/clauses should be indented one level in from the next higher scope (see Code Examples).
-o	The class, interface, struct, enum, and delegate declarations should be one level in from the namespace declaration.
-o	Constructors, Fields, Properties, Methods, etc. should be one level in from the class declaration.
-o	Source code within Constructors, Properties, Methods, etc. should be indented one level.
-o	Subordinate statements within conditional and flow statements should be indented one level (see Formatting Conditional/Flow Statements).
-•	If a declaration or statement continues onto subsequent lines the “wrapped” portion should be indented (see Wrapping Lines).
+*Subordinate scopes/clauses should be indented one level in from the next higher scope (see Code Examples).
+**The class, interface, struct, enum, and delegate declarations should be one level in from the namespace declaration.
+**Constructors, Fields, Properties, Methods, etc. should be one level in from the class declaration.
+**Source code within Constructors, Properties, Methods, etc. should be indented one level.
+**Subordinate statements within conditional and flow statements should be indented one level (see Formatting Conditional/Flow Statements).
+*If a declaration or statement continues onto subsequent lines the “wrapped” portion should be indented (see Wrapping Lines).
 
 =====Blank Lines=====
 Blank lines used within and between Methods, Properties, etc. improve readability.  They set off blocks of code that are logically related.
 
 Two blank lines should always be used between:
 
-•	Logical sections of a source file (e.g., between code regions).
-•	Class and interface definitions (use one class/interface per file to prevent this case).
+*Logical sections of a source file (e.g., between code regions).
+*Class and interface definitions (use one class/interface per file to prevent this case).
 
 One blank line should always be used between:
 
-•	Methods
-•	Properties
-•	Local variables in a method and its first statement
-•	Logical sections inside a method to improve readability
+*Methods
+*Properties
+*Local variables in a method and its first statement
+*Logical sections inside a method to improve readability
 
 =====Spacing=====
 The following spacing rules should be followed:
-•	No space between a method name and the opening parenthesis "(".
-•	No space between the parentheses for methods with no params in the signature.
-•	All items in a Class declaration should be separated by spaces (see Class, Interface, and Method Declarations).
-•	All parameters/expressions within parentheses should be separated by spaces located after the opening parenthesis, after the commas or semicolons, and before the closing parenthesis.
-•	Nested parentheses should be separated by spaces from the outer parentheses as well as the contained expression.
-•	No spaces should be used within parentheses that denote an explicit object cast.
-•	Surround operators with single spaces (except unary operators like increment or logical not).
+*No space between a method name and the opening parenthesis "(".
+*No space between the parentheses for methods with no params in the signature.
+*All items in a Class declaration should be separated by spaces (see Class, Interface, and Method Declarations).
+*All parameters/expressions within parentheses should be separated by spaces located after the opening parenthesis, after the commas or semicolons, and before the closing parenthesis.
+*Nested parentheses should be separated by spaces from the outer parentheses as well as the contained expression.
+*No spaces should be used within parentheses that denote an explicit object cast.
+*Surround operators with single spaces (except unary operators like increment or logical not).
 
 Method example:
 
 Use:
-
+<pre>
 TestMethod();
 
 Or
 
 TestMethod( paramName1, paramName2, paramName3 );
-
+</pre>
 
 Don't use: 
-
+<pre>
 TestMethod(paramName1,paramName2,paramName3);
 
 Or
 
 TestMethod(paramName1, paramName2, paramName3);
-
+</pre>
 
 Flow example:
 
 Use:
-
+<pre>
 for( int loopIndex = 0; loopIndex < 10; loopIndex++ )
-
+</pre>
 
 Don't use:
-
+<pre>
 for(int loopIndex=0; loopIndex<10; loopIndex++)
 
 Or
  
 for(int loopIndex=0;loopIndex<10;loopIndex++)
-
+</pre>
 
 Nested parentheses example:
 
-	Use:
-
+Use:
+<pre>
 if( ( ( printStatus & PrintError ) != PrintError ) ||
     ( ( printStatus & PrintBypass ) == PrintBypass ) )
 {
 	…
 }
+</pre>
 
-
-	Don’t use:
-
+Don’t use:
+<pre>
 if( ( (printStatus & PrintError) != PrintError ) ||
     ( (printStatus & PrintBypass) == PrintBypass ) )
 {
@@ -264,46 +264,48 @@ if( ((printStatus & PrintError) != PrintError) ||
 {
 	…
 }
-
+</pre>
 
 Explicit cast example:
-
+<pre>
 double someDouble = 1234.7;
 int someInt;
-
+</pre>
 Use:
-
+<pre>
 someInt = (int) someDouble;
 
 Or
 
 someInt = (int)someDouble;
-
+</pre>
 
 Don't use:
-
+<pre>
 someInt = ( int )someDouble;
-
+</pre>
 
 Operator example:
 
 Use:
-
+<pre>
 prevVariable = curVariable;
-
+</pre>
 
 Don't use:
-
+<pre>
 prevVariable=curVariable;
+</pre>
+
 ====Wrapping Lines====
 When an expression will not fit on a single line, break it up according to these general principles:
 
-•	Break after a comma.
-•	Break after an operator.
-•	Prefer higher-level breaks to lower-level breaks.
+*Break after a comma.
+*Break after an operator.
+*Prefer higher-level breaks to lower-level breaks.
 
 Example of breaking up method calls:
-
+<pre>
 MethodCall( variableName1, variableName2, variableName3,
 	variableName4, variableName5 );
 
@@ -311,12 +313,12 @@ Or
 
 MethodCall( variableName1, variableName2, variableName3,
             variableName4, variableName5 );
-
+</pre>
 
 Examples of breaking an arithmetic expression:
 
 Use:
-
+<pre>
 someResult = a * b / ( c - g + f ) + 
 4 * z;
 
@@ -324,46 +326,47 @@ Or
 
 someResult = a * b / ( c - g + f ) + 
       4 * z;
-
+</pre>
 
 Don’t use:
-
+<pre>
 someResult = a * b / ( c - g +
 f ) + 4 * z;
-
+</pre>
 The first is preferred since the break occurs outside the parenthesized expression (i.e., flows and reads better with the order of operations in mind).  
 
 
 NOTE: If you prefer to use indentation that lines variables and/or the right hand portion of expressions up with those on the previous line, then you MUST use tabs only to where the previous line began and spaces for the rest of the indentation.  Otherwise, formatting will be disrupted for developers using tab lengths that differ from your own.  
 
 Examples of using tab/char combinations to preserve alignment:
-
+<pre>
 >MethodCall( variableName1, variableName2, variableName3,
 >............variableName4, variableName5, variableName6 );
 
 >var = a * b / ( c - g + f ) +
 >......4 * z;
-
+</pre>
 Where '>' are tab chars and '.' are spaces (the spaces after the tab char must begin under the first char of the previous line).  For this reason it may be easier to simply indent with an additional tab rather than align continuations of variable lists and expressions.
 
-4.3.3	Declarations
-4.3.3.1	Number of Declarations per Line
+====Declarations====
+=====Number of Declarations per Line=====
 One declaration per line is recommended since it allows for commenting should the variable name not suffice.  In other words,
-
+<pre>
 int floorNumber; 	
 int totalFloors; // The total number of floors in the building
-
+</pre>
 
 Do not put more than one variable on a line unless their usage is closely related.  Do not put variables of different types on the same line when declaring them.  Example:
-
+<pre>
 int a, b; // What is 'a'? What does 'b' stand for?
-
+</pre>
 The above example also demonstrates the drawbacks of non-obvious variable names.  
-4.3.3.2	Initialization
+
+=====Initialization=====
 Wherever possible try to initialize local variables as soon as they are declared. 
 
 For example:
-
+<pre>
 	string mLastName = string.Empty;
 
 Or
@@ -373,20 +376,22 @@ string lastName = curEmployee.LastName;
 Or
 
 double hoursWorked = timePeriod.Hours;
-
+</pre>
 
 Note: If you initialize a dialog try to use the using statement:
-
+<pre>
 using( OpenFileDialog openFileDialog = new OpenFileDialog() )
 {
 ...
 }
-4.3.3.3	Class, Interface, and Method Declarations
-•	The opening brace "{" appears in the next line after the declaration statement.
-•	The closing brace "}" starts a line by itself indented to match its corresponding opening brace.
+</pre>
+
+=====Class, Interface, and Method Declarations=====
+*The opening brace "{" appears in the next line after the declaration statement.
+*The closing brace "}" starts a line by itself indented to match its corresponding opening brace.
 
 For example:
-
+<pre>
 class BoundedCounter : CounterBase, ICounter
 {
 int _upperBound;
@@ -422,13 +427,13 @@ void EmptyMethod()
 	// How’d I end up here?
 }
 }
-
+</pre>
 For a brace placement example see the Brace Example.
 
-4.3.4	Formatting Conditional/Flow Statements
-4.3.4.1	Formatting if, if-else, if else-if else Statements
+====Formatting Conditional/Flow Statements====
+=====Formatting if, if-else, if else-if else Statements=====
 The if, if-else and else-if else statements should be formatted as follows:
-
+<pre>
 if( condition )
 {
 DoSomething();
@@ -461,55 +466,56 @@ else
 DoSomethingOtherAgain();
 ...
 }
-
+</pre>
 Note: Generally use brackets even if there is only one statement in condition.
-4.3.4.2	Formatting for / foreach Statements
-A for statement should have following format:
 
+=====Formatting for / foreach Statements=====
+A for statement should have following format:
+<pre>
 for( int loopIndex = 0; loopIndex < 5; ++ loopIndex )
 {
 ...
 }
-
+</pre>
 Or single lined (consider using a while statement instead):
-
+<pre>
 for( [initialization expression]; [loop condition]; 
 [update expression] );
-
+</pre>
 A foreach should look like:
-
+<pre>
 foreach( int i in IntList )
 {
 ...
 }
-
+</pre>
 Note: Generally use brackets even if there is only one statement in the loop.
-4.3.4.3	Formatting  while/do-while Statements
+=====Formatting  while/do-while Statements=====
 A while statement should be written as follows:
-
+<pre>
 while( condition )
 {
 ...
 }
-
+</pre>
 Note: Generally use brackets even if there is only one statement in the loop.
 
 An empty while should have the following form:
-
+<pre>
 while( condition );
-
+</pre>
 A do-while statement should have the following form:
-
+<pre>
 do
 {
 ...
 } 
 while( condition );
+</pre>
 
-
-4.3.4.4	Formatting switch Statements
+=====Formatting switch Statements=====
 A switch statement should be of following form:
-
+<pre>
 switch( condition )
 {
 case A:
@@ -522,9 +528,11 @@ default:
 ...
 break;
 }
-4.3.4.5	try-catch Statements
-A try-catch statement should follow this form:
+</pre>
 
+=====try-catch Statements=====
+A try-catch statement should follow this form:
+<pre>
 try
 {
 ...
@@ -533,11 +541,11 @@ catch( Exception )
 {
 	// We don't care if it fails because we're shutting down anyway.
 }
-
+</pre>
 NOTE:  If you plan on catching and ignoring the error, a good practice is to place a comment in the catch block explaining why.
 
 Or
-
+<pre>
 try
 {
 ...
@@ -546,9 +554,9 @@ catch( Exception e )
 {
 ...
 }
-
+</pre>
 Or
-
+<pre>
 try
 {
 ...
@@ -561,9 +569,9 @@ finally
 {
 ...
 }
-
-4.3.5	Implementing Structure Standards
-4.3.5.1	Within Visual Studio
+</pre>
+====Implementing Structure Standards====
+=====Within Visual Studio=====
 For the most part In Visual Studio 2003 these code formatting practices must be adopted and adhered to via the developer’s own diligence.
 
 In Visual Studio 2005 the structure rules described above, along with additional layout and formatting rules, must be configured by using the C# Code Options depicted in the screen shots below.
@@ -571,20 +579,24 @@ In Visual Studio 2005 the structure rules described above, along with additional
 
 TODO:  Screen Shots to be added.
 
-5	Best Practices
-5.1	Visibility
-Do not make any instance or class variable public make them private or protected.   Instead, use properties if you need to expose a class variable.  You may use public static fields (or const) as an exception to this rule, but it should not be the rule.
-5.2	No embedded, user-facing strings.
-No UI elements (Labels, Drop Downs, Text Boxes, Error Messages, etc.) should use text that is embedded in the application.  In .Net much of this can be overcome by enabling localization, and the remainder should rely on some construct that can display the appropriate text from a persistent store such as the Notification layer.
-5.3	No 'magic' Numbers
-Don’t use magic numbers, i.e. place constant numerical values directly into the source code. Replacing these later on in case of changes (say, your application can now handle 32767 users instead of the 255 hard-coded into your code in 50 lines scattered throughout your 25000 LOC) is error-prone, not productive, and an all around bad programming practice.  Instead declare a const variable which contains the number:
 
+==Best Practices==
+===Visibility===
+Do not make any instance or class variable public make them private or protected.   Instead, use properties if you need to expose a class variable.  You may use public static fields (or const) as an exception to this rule, but it should not be the rule.
+
+===No embedded, user-facing strings.===
+No UI elements (Labels, Drop Downs, Text Boxes, Error Messages, etc.) should use text that is embedded in the application.  In .Net much of this can be overcome by enabling localization, and the remainder should rely on some construct that can display the appropriate text from a persistent store such as the Notification layer.
+===No 'magic' Numbers===
+Don’t use magic numbers, i.e. place constant numerical values directly into the source code. Replacing these later on in case of changes (say, your application can now handle 32767 users instead of the 255 hard-coded into your code in 50 lines scattered throughout your 25000 LOC) is error-prone, not productive, and an all around bad programming practice.  Instead declare a const variable which contains the number:
+<pre>
 public class MyMath
 {
 public const double PI = 3.14159...
 }
-6	Code Examples
-6.1	Brace Placement Example
+</pre>
+==Code Examples==
+===Brace Placement Example===
+<pre>
 namespace ShowMeTheBracket
 {
 public enum Test
@@ -623,17 +635,17 @@ else
 }
 }
 }
-
+</pre>
 Brackets should begin on a new line after:
-•	Namespace declarations
-•	Class/Interface/Struct declarations
-•	Method declarations
-•	Looping statements with multiple subordinate statements.
-•	Conditional statements with multiple subordinate statements.
-6.2	Variable Naming Example
+*Namespace declarations
+*Class/Interface/Struct declarations
+*Method declarations
+*Looping statements with multiple subordinate statements.
+*Conditional statements with multiple subordinate statements.
+===Variable Naming Example===
 
 Instead of:
-
+<pre>
 for( int i = 1; i < num; i++ )
 {
 meetsCriteria[i] = true;
@@ -656,10 +668,10 @@ if( meetsCriteria[i] )
 Console.WriteLine( i + " meets criteria" );
 }
 }
-
+</pre>
 
 Try intelligent naming:
-
+<pre>
 for( int primeCandidate = 1; primeCandidate < candidateLimit; 
 primeCandidate++ )
 {
@@ -685,49 +697,50 @@ if( _isPrime[primeCandidate] )
 Console.WriteLine( primeCandidate + " is prime." );
 }
 }
-
+</pre>
 Note: Indexer variables are generally named i,j,k, etc.  But in cases like this, it may make sense to reconsider this rule.  In general, when the same counters or indexers are reused or can provide insight into the functionality, give them meaningful names.
 
-7	Embedded Comments and Documentation
-7.1	Block Comments
+==Embedded Comments and Documentation==
+===Block Comments===
 Block comments should not be used above Constructors, Methods, and Properties.  Instead use the /// XML comments discussed in a later section to give C # standard descriptions.  For the most part, appropriately named classes, methods, properties, and variables should make the code self-explanatory and limit in-line comments to the occasional, single-line // comments.  However, complex algorithms/business rules occasionally do require more verbose in-line commenting.  In these cases if you wish to use block comments you should use the following style:
-
+<pre>
 /* Line 1
  * Line 2
  * Line 3 
  */
-
+</pre>
 Lining up the asterisks and closing the comment block on a separate line will visually set the comment block off from code for the (human) reader.   Comment blocks are also useful for “commenting out” sections of code during development / debugging; however, functionality being deprecated should not be “commented out” and left in the source files.  Instead, rely on the source repository to retain historical functionality.
-7.2	Single-Line Comments
+===Single-Line Comments===
 Single-line // comments should be used where subtle clarification is needed.  A rule of thumb is that the length of a comment should not exceed the length of the code being explained; and, with the exception of complex algorithms/business rules, the need for long comments is generally an indication of poorly named or structured source code.  Single-line comments may also be used to “comment out” code during development / debugging but, again, “commented out” code should not be left in the source files.
 
 When single-line comments are used as in-line, code documentation they must be indented to the same level as the code they are clarifying.  When using single-line comments to "comment out" code, place the // comment marks at the beginning of the line to enhance the visibility of commented out code.  
-7.3	XML Documentation Overview
+===XML Documentation Overview===
 In the .NET framework, Microsoft has introduced a documentation generation system based on XML comments. These comments are formally single line C# comments containing XML tags. They follow this pattern for single line comments:
-
+<pre>
 /// <summary>
 /// This class...
 /// </summary>
-
+</pre>
 Multi-line XML comments follow this pattern:
-
+<pre>
 /// <exception cref=”BogusException”>
 /// This exception gets thrown as soon as a
 /// Bogus flag gets set.
 /// </exception>
-
+</pre>
 All lines must be preceded by three slashes to be accepted as XML comment lines.
 Tags fall into two categories:
 
-•	Documentation items
-•	Formatting/Referencing
+*Documentation items
+*Formatting/Referencing
 
 The first category contains tags like <summary>, <param> or <exception>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
 
-The latter category governs the layout of the documentation, using tags such as <code>, <list> or <para>.
+The latter category governs the layout of the documentation, using tags such as "<code>", "<list>" or "<para>".
 
 For a more complete explanation of XML comments see the Microsoft .NET framework SDK documentation.
-7.3.1	XML Documentation Tag Usage
+
+====XML Documentation Tag Usage====
 For all classes, types, enums, and class members, a <summary> tag must be used, regardless of whether they are public, protected, or private.  This can be simply done by positioning the cursor on an empty line above the statement you wish to comment and typing ‘///’.  The VS .NET editor will automatically turn this into a correctly structured <summary> block, and will add <param> tags also if the statement is a method and has parameters.
 
 The <remarks> tag should be used in addition to the <summary> tag for any code that does not allow for brief description.  This can be combined with the <example> tag to demonstrate usage if helpful.
@@ -741,8 +754,9 @@ Any method with a return value must have a <returns> tag describing the return v
 Once XML documentation has been created, it is only truly useful if transforms are applied to make it readable.  A popular open source application called NDOC does a very good job of this.  NDOC can generate HTML or Windows based .chm help files.  As of the writing of this guide NDOC is available in at the DevSystemSoftware/ndoc share.
 
 More information on XML Documentation Tags can be found in Appendix A.
-7.3.2	Implementing XML Documentation
-7.3.2.1	Within Visual Studio
+
+====Implementing XML Documentation====
+=====Within Visual Studio=====
 In Visual Studio 2003 consider using the latest 2003 compatible GhostDoc Add-In (1.3.0 as of this writing).
 
 In Visual Studio 2005 consider using the latest 2005 compatible GhostDoc Add-In (1.9.2 as of this writing).
@@ -756,28 +770,28 @@ Tag: <c>
 This tag provides a mechanism to indicate that a fragment of text within a description should be set a special font such as that used for a block of code. (For lines of actual code, use <code>) 
 
 Syntax:
-
+<pre>
 <c>text to be set like code</c>
-
+</pre>
 Example:
-
+<pre>
 /// <remarks>Class <c>Point</c> models a point in a two-d
 /// plane.</remarks>
 public class Point 
 {
 // …
 }
-
+</pre>
 
 Tag: <code>
 This tag is used to set one or more lines of source code or program output in some special font. (For small code fragments in narrative, use <c>.)
 
 Syntax:
-
+<pre>
 <code>source code or program output</code>
-
+</pre>
 Example:
-
+<pre>
 /// <summary>This method changes the point's location by
 /// the given x- and y-offsets.
 /// <example>For example:
@@ -793,32 +807,32 @@ public void Translate( int xOr, int yOr )
 X += xOr;
 Y += yOr;
 }	
-
+</pre>
 
 Tag: <example>
 This tag allows example code within a comment, to specify how a method or other library member may be used. Ordinarily, this would also involve use of the tag <code> as well.
 
 Syntax:
-
+<pre>
 <example>description</example>
-
+</pre>
 Example:
 
-See <code> for an example.
+See<pre><code></pre> for an example.
 
 
 Tag: <exception>
 This tag provides a way to document the exceptions a method can throw.
 
 Syntax:
-
+<pre>
 <exception cref="member">description</exception>
-
+</pre>
 cref="member" – The name of a member. The documentation generator checks that the given member exists and translates member to the canonical element name in the documentation file. 
 description – A description of the circumstances in which the exception is thrown. 
 
 Example:
-
+<pre>
 public class DataBaseOperations
 {
 /// <exception cref="MasterFileFormatCorruptException"> 
@@ -834,7 +848,7 @@ throw new MasterFileLockedOpenException();
 // …
 } 
 }
-
+</pre>
 
 Tag: <list>
 This tag is used to create a list or table of items. It may contain a <listheader> block to define the heading row of either a table or definition list. (When defining a table, only an entry for term in the heading need be supplied.)
@@ -842,7 +856,7 @@ This tag is used to create a list or table of items. It may contain a <listheade
 Each item in the list is specified with an <item> block. When creating a definition list, both term and description must be specified. However, for a table, bulleted list, or numbered list, only description need be specified.
 
 Syntax:
-
+<pre>
 <list type="bullet" | "number" | "table">
 	<listheader>
 		<term>term</term>
@@ -858,14 +872,14 @@ Syntax:
 		<description>description</description>
 	</item>
 </list>
-
+</pre>
 term - The term to define.
 description  - The definition of the term.
 
 Either an item in a bullet or numbered list, or the definition of a term. 
 
 Example:
-
+<pre>
 public class MyClass
 {
 /// <remarks>Here is an example of a bulleted list:
@@ -883,18 +897,18 @@ public static void Main()
 // …
 }
 }
-
+</pre>
 Tag: <para>
 This tag is for use inside other tags, such as <remarks> or <returns>, and permits structure to be added to text.
 
 Syntax:
-
+<pre>
 <para>content</para>
-
+</pre>
 content - The text of the paragraph. 
 
 Example:
-
+<pre>
 /// <summary>This is the entry point of the Point class 
 /// testing program.
 /// <para>This program tests each method and operator, 
@@ -907,19 +921,19 @@ public static void Main()
 {
 // …
 }
-
+</pre>
 Tag: <param>
 This tag is used to describe a parameter for a method, constructor, or indexer.
 
 Syntax:
-
+<pre>
 <param name="name">description</param>
-
+</pre>
 name - The name of the parameter.
 description - A description of the parameter. 
 
 Example:
-
+<pre>
 /// <summary>This method changes the point's location to
 /// the given coordinates.
 /// </summary>
@@ -930,19 +944,19 @@ public void Move( int xOr, int yOr )
 X = xOr;
 Y = yOr;
 }
-
+</pre>
 
 Tag: <paramref>
 This tag is used to indicate that a word is a parameter. The documentation file can be processed to format this parameter in some distinct way.
 
 Syntax:
-
+<pre>
 <paramref name="name"/>
-
+</pre>
 name - The name of the parameter.
 
 Example:
-
+<pre>
 /// <summary>This constructor initializes the new Point to
 ///	(<paramref name="xOr"/>, <paramref name="yOr"/>).
 /// </summary>
@@ -953,59 +967,59 @@ public Point( int xOr, int yOr )
 X = xOr;
 Y = yOr;
 }
-
+</pre>
 
 Tag: <permission>
 This tag allows the security accessibility of a member to be documented. 
 
 Syntax:
-
+<pre>
 <permission cref="member">description</permission>
- 
+</pre> 
 cref="member" - The name of a member. The documentation generator checks that the given code element exists and translates member to the canonical element name in the documentation file.
 description - A description of the access to the member. 
 
 
 Example:
-
+<pre>
 /// <permission cref="System.Security.PermissionSet">Everyone can
 /// access this method.</permission>
 public static void Test() 
 {
 // …
 }
-
+</pre>
 
 Tag: <remarks>
 This tag is used to specify overview information about a type. (Use <summary> to describe the members of a type.)
 
 Syntax:
-
+<pre>
 <remarks>description</remarks>
-
+</pre>
 description - The text of the remarks. 
 
 Example:
-
+<pre>
 /// <remarks>Class <c>Point</c> models a point in a two-dimensional 
 /// plane.</remarks>
 public class Point 
 {
 // …
 }
-
+</pre>
 
 Tag: <returns>
 This tag is used to describe the return value of a method.
 
 Syntax:
-
+<pre>
 <returns>description</returns>
-
+<pre>
 description -  A description of the return value. 
 
 Example:
-
+<pre>
 /// <summary>Report a point's location as a string.</summary>
 /// <returns>A string representing a point's location, in the form 
 /// (x,y), without any leading, training, or embedded 
@@ -1015,19 +1029,19 @@ public override string ToString()
 {
 return "(" + X + "," + Y + ")";
 }
-
+</pre>
 
 Tag: <see>
 This tag allows a link to be specified within text. (Use <seealso> to indicate text that is to appear in a See Also section.)
 
 Syntax:
-
+<pre>
 <see cref="member"/>
-
+</pre>
 cref="member" - The name of a member. The documentation generator checks that the given code element exists and passes member to the element name in the documentation file.
 
 Example:
-
+<pre>
 /// <summary>This method changes the point's location to
 /// the given coordinates.
 /// </summary>
@@ -1046,19 +1060,19 @@ public void Translate( int xOr, int yOr )
 X += xOr;
 Y += yOr;
 }
-
+</pre>
 
 Tag: <seealso>
 This tag allows an entry to be generated for the See Also section. (Use <see> to specify a link from within text.)
 
 Syntax:
-
+<pre>
 <seealso cref="member"/>
-
+</pre>
 cref="member" - The name of a member. The documentation generator checks that the given code element exists and passes member to the element name in the documentation file.
 
 Example:
-
+<pre>
 /// <summary>This method determines whether two Points have the 
 /// same location.
 /// </summary>
@@ -1068,51 +1082,51 @@ public override bool Equals( object o )
 {
 // …
 }
-
+</pre>
 
 Tag: <summary>
 This tag can be used to describe a member for a type. (Use <remarks> to describe the type itself.)
 
 Syntax:
-
+<pre>
 <summary>description</summary>
-
+</pre>
 description - A summary of the member. 
 
 Example:
-
+<pre>
 /// <summary>This constructor initializes the new Point to 
 /// ( 0, 0 ).
 /// </summary>
 public Point() : this( 0, 0 ) 
 {
 }
-
+</pre>
 
 Tag: <value>
 This tag allows a property to be described.
 
 Syntax:
-
+<pre>
 <value>property description</value>
-
+</pre>
 property description - A description for the property. 
 
 Example:
-
+<pre>
 /// <value>Property <c>X</c> represents the point's x-coordinate.</value>
 public int X
 {
 get { return x; }
 set { x = value; }
 }
-
+</pre>
 
 Tag: <include>
 This tag is used to reference external files. The file attribute is the name of the file using relative or fully qualified paths. The include file itself in an XML document that holds XML Comments. The path attribute is an XPath statement that points to the parent element of the XML comments in the external document.
 
 Example:
-
+<pre>
 /// <include file=’MyXMLCommentFile.xml’
 /// path=’doc/members/member[@name=”T:MyExampleClass”]/*’/>
 public class MyExampleClass
@@ -1126,3 +1140,4 @@ return returnThis;
 }
 
 }
+</pre>
