@@ -1,52 +1,52 @@
-==Introduction
+==Introduction==
 This document contains the C++ coding standards that the CA-CST development teams follow during the development of C++ code. 
-1.1	Purpose
+===Purpose===
 Coding standards help make sure that project code has a consistent structure and style. They are intended to make the code easier to read, understand, review and maintain.  They further reduce the complexity of the code.
 Additional coding guidelines in the form of code metrics (measurements) and coding rules are provided in this document for developers. The code metrics guidelines consist of “hand-calculable” measurements within each method and each class. The coding rules are based on information gathered from multiple sources to enhance the security, reliability, maintainability, testability and performance.  
 This document is intended for the following uses:
-•	Desk-side reference for C++ developers during coding.
-•	Source for code review checklists.
-•	Reference for developers who extend and maintain the C++ code.
-•	As a governance tool for CA-CST.
+*Desk-side reference for C++ developers during coding.
+*Source for code review checklists.
+*Reference for developers who extend and maintain the C++ code.
+*As a governance tool for CA-CST.
 1.2	Scope
 This document describes the following for C++:
-•	Naming conventions for projects, files, objects, variables, and other code constructs.
-•	Formatting conventions for code modules and their comments.
-•	Error handling conventions.
-•	Complexity conventions.
-•	Section 508 compliance.
-•	Security standards.
-•	Coding practices and recommendations.
+*Naming conventions for projects, files, objects, variables, and other code constructs.
+*Formatting conventions for code modules and their comments.
+*Error handling conventions.
+*Complexity conventions.
+*Section 508 compliance.
+*Security standards.
+*Coding practices and recommendations.
 1.3	Code Change Scope
 The C++ coding standards described in this document apply to new applications (new code) and existing code in the following ways:
-•	New code in the middle of an existing file should follow new coding standards with explanations regarding the change being made to be consistent with new guidelines, ensuring no disruption to the existing code structure. Exceptions can be made to this rule if following new guidelines creates significant and unnecessary and potentially dangerous re-work. 
-•	New files within existing applications must follow the C++ coding standards documented in this document.
-•	New applications must follow the C++ coding standards documented in this document.
-•	Modifications to existing code will follow the CST C++ coding standards. Exceptions can be made to this rule if following new guidelines creates significant and unnecessary and potentially dangerous re-work when modifying a subset of code within a larger context.
-•	Code that is referenced or imported from existing libraries, open source or commercial, will be left unchanged to preserve its integrity and to align with its intended API design.  If existing library code is copied and then modified to be part of the code base, then it is subject to CST coding standards 
+*New code in the middle of an existing file should follow new coding standards with explanations regarding the change being made to be consistent with new guidelines, ensuring no disruption to the existing code structure. Exceptions can be made to this rule if following new guidelines creates significant and unnecessary and potentially dangerous re-work. 
+*New files within existing applications must follow the C++ coding standards documented in this document.
+*New applications must follow the C++ coding standards documented in this document.
+*Modifications to existing code will follow the CST C++ coding standards. Exceptions can be made to this rule if following new guidelines creates significant and unnecessary and potentially dangerous re-work when modifying a subset of code within a larger context.
+*Code that is referenced or imported from existing libraries, open source or commercial, will be left unchanged to preserve its integrity and to align with its intended API design.  If existing library code is copied and then modified to be part of the code base, then it is subject to CST coding standards 
 2	References
 The following sources were used in creation of the original version of this standard.
-•	US-VISIT C++ Coding Standards, Version 1.1, November 19, 2010
-•	A Java coding standard on a page, http://www.xp123.com/xplor/xp0002f/index.shtml
-•	IDENT Java Coding Standard, February 24, 2006, IDENT-TO007-CSD-JavaCodeStndCSD-001-D
-•	Javadoc Information, http://java.sun.com/j2se/javadoc/writingdoccomments/
+*US-VISIT C++ Coding Standards, Version 1.1, November 19, 2010
+*A Java coding standard on a page, http://www.xp123.com/xplor/xp0002f/index.shtml
+*IDENT Java Coding Standard, February 24, 2006, IDENT-TO007-CSD-JavaCodeStndCSD-001-D
+*Javadoc Information, http://java.sun.com/j2se/javadoc/writingdoccomments/
 The following books provide good advice above and beyond language syntax:
-•	The C++ Programming Language (2nd Edition), Bjarne Stroustrup, Addison-Wesley, 1991
-•	Effective C++: 50 Specific Ways to Improve Your Programs and Design (2nd Edition), Scott Meyers, Addison-Wesley, 1997 
-•	Handbook: CMU/SEI-97-HB-001. January 1997. C4 Software Technology Reference Guide —A Prototype, Software Engineering Institute, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213
-•	A Proposed Taxonomy for Software Development Risks for High-Performance Computing (HPC) Scientific/Engineering Applications, TECHNICAL NOTE, CMU/SEI-2006-TN-039 January 2007, Software Engineering Institute, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213
-•	Applying and Interpreting Object Oriented Metrics, NASA Software Assurance Technology Center (SATC), http://satc.gsfc.nasa.gov/support/STC_APR98/apply_oo/apply_oo.html
-•	Minimizing code defects to improve software quality and lower development costs, Development Solutions White paper, October 2008, IBM/Rational 
-•	Managing Software Risks in Software Intensive Systems with Metrics and Measures, Robert A. Martin, MITRE, presentation to SEI/CMU Conference on the Acquisition of Software-Intensive Systems 2003, 30 January 2003. 
-•	NIST Special Publication 500-235, Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric, Arthur H. Watson, Thomas J. McCabe, Prepared under NIST Contract 43NANB517266 , Dolores R. Wallace, Editor Computer Systems Laboratory, National Institute of Standards and Technology, Gaithersburg, MD 20899-0001, August 1996 
-•	Shyam R. Chidamber, Chris F. Kemerer. A Metrics suite for Object Oriented design. M.I.T. Sloan School of Management E53-315. 1993. http://uweb.txstate.edu/~mg43/CS5391/Papers/Metrics/OOMetrics.pdf
-•	Victor Basili, Lionel Briand and Walcelio Melo. A Validation of Object-Oriented Design Metrics as Quality Indicators. IEEE Transactions on Software Engineering. Vol. 22, No. 10, October 1996. http://www.cs.umd.edu/users/basili/publications/journals/J60.pdf
-•	Laing, Victor & Coleman, Charles: Principal Components of Orthogonal Object-Oriented Metrics. White Paper Analyzing Results of NASA Object-Oriented Data. SATC, NASA, 2001.http://satc.gsfc.nasa.gov/support/OSMASAS_SEP01/Principal_Components_of_Orthogonal_Object_Oriented_Metrics.pdf
+*The C++ Programming Language (2nd Edition), Bjarne Stroustrup, Addison-Wesley, 1991
+*Effective C++: 50 Specific Ways to Improve Your Programs and Design (2nd Edition), Scott Meyers, Addison-Wesley, 1997 
+*Handbook: CMU/SEI-97-HB-001. January 1997. C4 Software Technology Reference Guide —A Prototype, Software Engineering Institute, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213
+*A Proposed Taxonomy for Software Development Risks for High-Performance Computing (HPC) Scientific/Engineering Applications, TECHNICAL NOTE, CMU/SEI-2006-TN-039 January 2007, Software Engineering Institute, Carnegie Mellon University, Pittsburgh, Pennsylvania 15213
+*Applying and Interpreting Object Oriented Metrics, NASA Software Assurance Technology Center (SATC), http://satc.gsfc.nasa.gov/support/STC_APR98/apply_oo/apply_oo.html
+*Minimizing code defects to improve software quality and lower development costs, Development Solutions White paper, October 2008, IBM/Rational 
+*Managing Software Risks in Software Intensive Systems with Metrics and Measures, Robert A. Martin, MITRE, presentation to SEI/CMU Conference on the Acquisition of Software-Intensive Systems 2003, 30 January 2003. 
+*NIST Special Publication 500-235, Structured Testing: A Testing Methodology Using the Cyclomatic Complexity Metric, Arthur H. Watson, Thomas J. McCabe, Prepared under NIST Contract 43NANB517266 , Dolores R. Wallace, Editor Computer Systems Laboratory, National Institute of Standards and Technology, Gaithersburg, MD 20899-0001, August 1996 
+*Shyam R. Chidamber, Chris F. Kemerer. A Metrics suite for Object Oriented design. M.I.T. Sloan School of Management E53-315. 1993. http://uweb.txstate.edu/~mg43/CS5391/Papers/Metrics/OOMetrics.pdf
+*Victor Basili, Lionel Briand and Walcelio Melo. A Validation of Object-Oriented Design Metrics as Quality Indicators. IEEE Transactions on Software Engineering. Vol. 22, No. 10, October 1996. http://www.cs.umd.edu/users/basili/publications/journals/J60.pdf
+*Laing, Victor & Coleman, Charles: Principal Components of Orthogonal Object-Oriented Metrics. White Paper Analyzing Results of NASA Object-Oriented Data. SATC, NASA, 2001.http://satc.gsfc.nasa.gov/support/OSMASAS_SEP01/Principal_Components_of_Orthogonal_Object_Oriented_Metrics.pdf
 3	C++ Best Practices
 This section describes C++ coding best practices and the resources used to support the best practices.  
 3.1	Standard Libraries
-•	Try to use the standard C++ libraries whenever they are adequate: for example, STL and iostreams.
-•	The old standard C Language library is also part of the C++ standard library.  Try to avoid the old C Language library as much as feasible when the C++ standard library can be used.  For example, use cout instead of printf.
+*Try to use the standard C++ libraries whenever they are adequate: for example, STL and iostreams.
+*The old standard C Language library is also part of the C++ standard library.  Try to avoid the old C Language library as much as feasible when the C++ standard library can be used.  For example, use cout instead of printf.
 3.2	Mixing C++ with C Language
 One of the primary design goals of C++ was compatibility with millions of lines of existing C code already in existence.  With some precaution, you can safely call C functions from C++.  On the other hand, it may not be safe to call C++ functions from C code even when only C language data types are involved.
 If there is old but reliable C code that can be reused for a project, then it is permissible to reuse the old code.  That is often better than to rewrite a lot of reliable C code strictly in C++.  C++ wrappers or layers can be created.  In a C++ module where C functions are called, just use “extern C” to make sure that parameter passing is compatible.  And obviously, when implementing C function calls from C++ code, in general, only C language data types should be involved—especially when passing a function pointer to a C++ method to some “extern C” code.  (There are some exceptions to this however.)
@@ -84,21 +84,21 @@ To prevent complications involving multiple inclusions of header files, directly
 3.4	Global Variables
 For each global variable, document how the global variable is initialized, used, and cleaned up.
 3.5	Logging
-•	Use the Log class (from the CA-CST C++ Util library) for API for application logging.   Proper error logging quickly helps to find application errors and business logic issues in test or production environment.  Logging should have several levels of detail and each level should be configurable at run-time.
-•	The following illustrates a log message that indicates an error condition:
+*Use the Log class (from the CA-CST C++ Util library) for API for application logging.   Proper error logging quickly helps to find application errors and business logic issues in test or production environment.  Logging should have several levels of detail and each level should be configurable at run-time.
+*The following illustrates a log message that indicates an error condition:
 
 xLog.print(LOG_NORMAL, "Sql Error: " + xErr.context());
 3.6	Comments
-•	Use Javadoc tool or Javdoc commenting style for documenting comments within C++ programs.  This allows for a standard comment format across the Java and C++ languages and allows for generation of documentation via tools like Doxygen.  In addition to file, class, method and member level comments, note the following:
-•	Comment any complex and hard-to-understand code constructions, workarounds or assumptions made by the code.
-•	Remove dead code rather than comment it out.
-•	Use @todo directive to comment code which require additional work so they can be easily identified and can be extracted by automated tools.  All @todo directives should be handled and removed prior to Product Integration Test (PIT). 
+*Use Javadoc tool or Javdoc commenting style for documenting comments within C++ programs.  This allows for a standard comment format across the Java and C++ languages and allows for generation of documentation via tools like Doxygen.  In addition to file, class, method and member level comments, note the following:
+*Comment any complex and hard-to-understand code constructions, workarounds or assumptions made by the code.
+*Remove dead code rather than comment it out.
+*Use @todo directive to comment code which require additional work so they can be easily identified and can be extracted by automated tools.  All @todo directives should be handled and removed prior to Product Integration Test (PIT). 
 An example of proper comment is shown in Section 7.0, Code Example, of this document.
-•	For more information on Javadoc, refer to: http://java.sun.com/j2se/javadoc/writingdoccomments/
-•	For more information on the Doxygen Tool, refer to: http://www.stack.nl/~dimitri/doxygen/ 
+*For more information on Javadoc, refer to: http://java.sun.com/j2se/javadoc/writingdoccomments/
+*For more information on the Doxygen Tool, refer to: http://www.stack.nl/~dimitri/doxygen/ 
 3.7	Exception Handling
-•	Use the Err class for application level exceptions.   Subclassing Err is recommended to allow the receiver of the exception to distinguish between error types.  
-•	All exception handling should be logged to the application log and such that all logs contain identifiable exceptions for operational debugging purposes.  Errors should never be silently ignored.  At a minimum, the condition should be logged.  
+*Use the Err class for application level exceptions.   Subclassing Err is recommended to allow the receiver of the exception to distinguish between error types.  
+*All exception handling should be logged to the application log and such that all logs contain identifiable exceptions for operational debugging purposes.  Errors should never be silently ignored.  At a minimum, the condition should be logged.  
 3.7.1	Error Handling
 The framework will allow a configurable number of exceptions to be thrown prior to killing the daemon. The  transaction  will  instead  be  thrown  into  data_error  when  the  maximum  limit  has  been reached. 
 The programmer is expected to detect any errors which are likely to be caused by bad input data or existing data (e.g. in the database) and use the 'data_error' state. 
@@ -108,8 +108,8 @@ Meaningful names are important for maintaining understandable, high-quality code
 Except for user-defined constants, all identifier names should be written as a mix of upper and lower case letters. This coding standard uses the following rules for formatting identifier names:
 Table 4 1. Formatting Identifier Names
 Identifier Type	Naming Rules	Example
-Variables	•	Variables are in mixed case with a lowercase first letter. Internal words start with capital letters. 
-•	Variable types should have the following prefix:
+Variables	*Variables are in mixed case with a lowercase first letter. Internal words start with capital letters. 
+*Variable types should have the following prefix:
 o	integer - ‘i’
 o	long - ‘l’ (lower case L)
 o	float - ‘f’
@@ -119,13 +119,13 @@ o	char - ‘c’
 o	string - ‘str’
 o	vector - ‘v’
 o	others - ‘x’ (this includes user defined classes)
-•	Additionally, variable modifiers should have the following prefix:
+*Additionally, variable modifiers should have the following prefix:
 o	pointer – ‘p’
 o	reference – ‘r’
 o	member variables – ‘m_’
-•	Variable names should be short yet meaningful. The choice of a variable name should be mnemonic- that is, designed to indicate to the casual observer the intent of its use. One-character variable names should be avoided except for temporary "throwaway" variables. Common names for temporary variables are i, j, k, m, and n for integers; c, d, and e for characters. 
-•	No instance variables should be declared as public; getters and setters should be preferred.
-•	Note that const references should not use the leading ‘r’ in variable names.	class Base
+*Variable names should be short yet meaningful. The choice of a variable name should be mnemonic- that is, designed to indicate to the casual observer the intent of its use. One-character variable names should be avoided except for temporary "throwaway" variables. Common names for temporary variables are i, j, k, m, and n for integers; c, d, and e for characters. 
+*No instance variables should be declared as public; getters and setters should be preferred.
+*Note that const references should not use the leading ‘r’ in variable names.	class Base
 {
 public:
     string getName(string& rstrKey);
@@ -152,19 +152,19 @@ C++ header file	.h
 C++ Shared Library	.sl
 C++ Archive library	.a
 4.2	Constants
-•	Always use “const” to indicate input only reference parameters, for example:
+*Always use “const” to indicate input only reference parameters, for example:
 
 bool getTxStatus(const string& strID, string& strStatus);
 
-•	Use the “static const” keyword to declare member constants.
-•	Use constants to avoid hard-coded values in the code.
-•	Use uppercase letters and replace spaces with underscores to format the name of the constant for user-defined constants.
-•	Use common sense and provide meaningful constant name (not e, var, io, etc).
-•	If there are several related integer values, an enumeration type can be used to group the constants. 
-•	No arbitrary numbers should be allowed within the code – these values should be placed in constants files and clearly described.
-•	Constants used over multiple files (classes) should be placed in a separate constants file with a meaningful name.
-•	Constants which may need to be modified over the lifetime of the project should be placed in header files or configuration files where they can be modified without recompiling the code.
-•	Run time configuration variables that are modifiable by the O&M staff should be retrieved from the database globals file.
+*Use the “static const” keyword to declare member constants.
+*Use constants to avoid hard-coded values in the code.
+*Use uppercase letters and replace spaces with underscores to format the name of the constant for user-defined constants.
+*Use common sense and provide meaningful constant name (not e, var, io, etc).
+*If there are several related integer values, an enumeration type can be used to group the constants. 
+*No arbitrary numbers should be allowed within the code – these values should be placed in constants files and clearly described.
+*Constants used over multiple files (classes) should be placed in a separate constants file with a meaningful name.
+*Constants which may need to be modified over the lifetime of the project should be placed in header files or configuration files where they can be modified without recompiling the code.
+*Run time configuration variables that are modifiable by the O&M staff should be retrieved from the database globals file.
 The following are examples of specifying a constant:
 
 const int Base_BiographicEnroll:UNASSIGNED_ID = -2;
@@ -181,10 +181,10 @@ The following is an example of using enumeration to specify a group of related i
 	} Direction;
 
 5	Formatting Conventions
-•	Use spaces, not tabs.
-•	The length of C++ source lines, including comments, should not exceed 79 characters.  This standard is intended to accommodate any printer and text editor.
-•	Use liberal amounts of white space to improve code readability.
-•	When a complete statement or an expression will not fit on a single line, break it according to these general principles:  
+*Use spaces, not tabs.
+*The length of C++ source lines, including comments, should not exceed 79 characters.  This standard is intended to accommodate any printer and text editor.
+*Use liberal amounts of white space to improve code readability.
+*When a complete statement or an expression will not fit on a single line, break it according to these general principles:  
 o	Break after a comma.  
 o	Break before an operator.  
 o	Prefer higher-level breaks to lower-level breaks.  
@@ -241,13 +241,13 @@ The following comments will appear before every method declaration in the header
  */
 
 Definition of Comments
-•	@param
+*@param
 The @param tag is followed by the name (not type) of the parameter, followed by a description of the parameter. Additional spaces should be inserted between the name and description so that comments line up in a block. Dashes or other punctuation should not be inserted before the description. The name always starts with a lowercase letter. The description is most usually a phrase, starting with a lowercase letter and ending without a period, unless it contains a complete sentence.  
-•	@return  
+*@return  
 The @return tag is followed by a description of the return value. Whenever possible, detailed information (such as returns -1 when an out-of-bounds argument is supplied) should be provided. Spaces should be used to line the description up with the rest of the comments in the method.  
-•	@exception  
+*@exception  
 An @exception tag should be included for at least any declared (checked) exceptions. It can also document any non-declared exceptions that can be thrown by the method, (normally those that appear directly in the implementation, rather than those that are indirectly thrown). 
-•	Custom tags
+*Custom tags
 Java SDK 1.4 and later versions support custom tags to the javadoc tool.  One example is putting @pre and @post tags to describe specific runtime conditions in method headers which appear in the javadoc output just like @param and @return.
 Comment Example
 For example, source code that contains the following statements: 
@@ -284,24 +284,24 @@ Four spaces should be used as the unit of indentation—tab characters will NOT 
 5.4.1	Blank Lines
 Blank lines improve readability by setting off sections of code that are logically related. 
 Two blank lines should always be used in the following circumstances: 
-•	Between sections of a source file 
-•	Between class and method definitions 
+*Between sections of a source file 
+*Between class and method definitions 
 One blank line should always be used in the following circumstances: 
-•	Between methods 
-•	Between the local variables in a method and its first statement 
-•	Before a block or single-line comment 
-•	Between logical sections inside a method to improve readability 
+*Between methods 
+*Between the local variables in a method and its first statement 
+*Before a block or single-line comment 
+*Between logical sections inside a method to improve readability 
 5.4.2	Blank Spaces
 Blank spaces should be used in the following circumstances: 
-•	A keyword followed by a parenthesis should be separated by a space. Example: 
+*A keyword followed by a parenthesis should be separated by a space. Example: 
 
        while (true) {
        ...
    }
 
-•	Note that a blank space should not be used between a method name and its opening parenthesis. This helps to distinguish keywords from method calls.
-•	A blank space should appear after commas in argument lists. 
-•		All binary operators should be separated from their operands by spaces. Blank spaces should never separate unary operators such as unary minus, increment ("++"), and decrement ("--") from their operands. Example: 
+*Note that a blank space should not be used between a method name and its opening parenthesis. This helps to distinguish keywords from method calls.
+*A blank space should appear after commas in argument lists. 
+*	All binary operators should be separated from their operands by spaces. Blank spaces should never separate unary operators such as unary minus, increment ("++"), and decrement ("--") from their operands. Example: 
    
  a += c + d;
     a = (a + b) / (c * d);
@@ -311,11 +311,11 @@ Blank spaces should be used in the following circumstances:
     }
     printSize("size is " + foo + "\n");
 
-•	The expressions in a for statement should be separated by blank spaces. Example: 
+*The expressions in a for statement should be separated by blank spaces. Example: 
 
 for (expr1; expr2; expr3)
 
-•	Casts should be followed by a blank space. Examples: 
+*Casts should be followed by a blank space. Examples: 
     
 myMethod((float) aNum, (Log) log);
     myMethod((int) (cp + 5), ((int) (i + 3)) + 1);
@@ -336,9 +336,9 @@ while (!done) {
 	    doMoreThing();
 	}
 
-•	The enclosed statements should be indented one more level than the compound statement. 
-•	The opening brace should be at the end of the same line or on the next line just below the text that begins the compound statement; the closing brace should begin a line and be indented to the beginning of the compound statement. 
-•	Braces are used around all statements, even single statements, when they are part of a control structure, such as an if-else or for statement. This makes it easier to add statements without accidentally introducing bugs due to forgetting to add braces. 
+*The enclosed statements should be indented one more level than the compound statement. 
+*The opening brace should be at the end of the same line or on the next line just below the text that begins the compound statement; the closing brace should begin a line and be indented to the beginning of the compound statement. 
+*Braces are used around all statements, even single statements, when they are part of a control structure, such as an if-else or for statement. This makes it easier to add statements without accidentally introducing bugs due to forgetting to add braces. 
 6.3	Return Statement
 A return statement with a value should not use parentheses unless it is an expression that requires parentheses or the parentheses provide clarity. Example: 
 
@@ -464,13 +464,13 @@ For example:
       }
 
 Examples of correct exception text are:
-•	“Capability for checking document not implemented yet.”
-•	“Incorrect document is provided.”
-•	“File not found in given path.”
+*“Capability for checking document not implemented yet.”
+*“Incorrect document is provided.”
+*“File not found in given path.”
 Examples of incorrect exception text:
-•	“We’re sorry, but we have not implemented the capability to delete entries at the moment.”
-•	“Incorrect password.”
-•	“Certificate file not there.”
+*“We’re sorry, but we have not implemented the capability to delete entries at the moment.”
+*“Incorrect password.”
+*“Certificate file not there.”
 The first example politely beats around the bush instead of concisely stating the problem such that technical support staff can efficiently correct a problem.  The second example treats an ordinary user situation as a program exception.  The last exception lacks sufficient detail.
 6.10.2	Catching an Exception
 When catching an exception, the statement should have the following sample format:
@@ -536,16 +536,16 @@ myMethod() {
 
 7.4	Class Declarations 
 When coding C++ classes the following formatting rules should be followed: 
-•	No space between a method name and the parenthesis "(" starting its parameter list, followed by the parenthesis “)”
-•	Open brace "{" appears at the end of the same line as the declaration statement or on the next line directly under the first character of the class name.
+*No space between a method name and the parenthesis "(" starting its parameter list, followed by the parenthesis “)”
+*Open brace "{" appears at the end of the same line as the declaration statement or on the next line directly under the first character of the class name.
 7.5	Class Implementations 
 When coding C++ classes the following formatting rules should be followed: 
-•	Each method implementation shall be preceded by a single line comment that distinguishes the encoded method from surrounding source statements.
-•	No space between a method name and the parenthesis "(" starting its parameter list, followed by the parenthesis “)”.
-•	Open brace "{" appears on the next line by itself directly under the first character of the method name.
-•	As noted in the Statements Section, logic statements with the method will include opening braces at the end of the same line or on the next line directly under beginning text of the logical statement. 
+*Each method implementation shall be preceded by a single line comment that distinguishes the encoded method from surrounding source statements.
+*No space between a method name and the parenthesis "(" starting its parameter list, followed by the parenthesis “)”.
+*Open brace "{" appears on the next line by itself directly under the first character of the method name.
+*As noted in the Statements Section, logic statements with the method will include opening braces at the end of the same line or on the next line directly under beginning text of the logical statement. 
 About 60-70% of developers append curly braces at the end of the same line, whereas the rest of the people place the opening brace on the end of a line.  A strong argument for not placing braces at the end of lines is two-fold. First, if the line scrolls off the screen, the brace cannot be viewed anymore. Two, when scanning code to find blocks (defined by braces) it is easier and faster to just move eyes vertically, rather that both vertically and horizontally to find them. By placing braces at the beginning of their own lines it is much easier to decipher code blocks. Comments can even be added immediately after the opening brace (on the same line) to hint to what that block is trying to accomplish. 
-•	Closing brace "}" starts a line by itself indented to match its corresponding opening statement, except when it is a null statement the "}" should appear immediately after the "{". 
+*Closing brace "}" starts a line by itself indented to match its corresponding opening statement, except when it is a null statement the "}" should appear immediately after the "{". 
 
 class Sample : public BaseSample {
     int ivar1 = 0;
@@ -559,16 +559,16 @@ class Sample : public BaseSample {
     ...
 }
 
-•	Methods are separated by a blank line.
+*Methods are separated by a blank line.
 
 7.6	Access Level
 C++ instance variables and methods have three access levels: public, protected, private.  As access level can have a big impact on maintainability of the software system, it is important to consider the following guidelines:
-•	Variables should be declared as locally as possible
-•	Avoid global variables as much as possible
-•	Variables and methods should have the least possible access level
-•	Public instance variables should be avoided at all costs
-•	Protected instance variable should be avoided unless the instance variable is declared as const
-•	The only public methods that a class exposes will be the methods of the interface it implements.
+*Variables should be declared as locally as possible
+*Avoid global variables as much as possible
+*Variables and methods should have the least possible access level
+*Public instance variables should be avoided at all costs
+*Protected instance variable should be avoided unless the instance variable is declared as const
+*The only public methods that a class exposes will be the methods of the interface it implements.
 8	Code Level Metrics
 Code level metrics serve to keep the characteristics of the code within certain limits in order to enhance the readability/understandability, maintainability, testability, and in certain cases, security and performance of the code. The most commonly known metric is the Cyclomatic complexity or very roughly, the number of decision-making and/or branches in the code. High levels of complexity lead to difficulty understanding and testing code and therefore reduce the maintainability and testability of the code.  The less complexity in the code, the less room for error, the easier it is to test and to understand and therefore maintain the code.  Ensure your C++ code meets the following metrics:
 Table 8 1. Code level metrics
