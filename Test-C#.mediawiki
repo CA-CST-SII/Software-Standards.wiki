@@ -804,13 +804,13 @@ The latter category governs the layout of the documentation, using tags such as 
 For a more complete explanation of XML comments see the Microsoft .NET framework SDK documentation.
 
 ====XML Documentation Tag Usage====
-For all classes, types, enums, and class members, a <pre><summary></pre> tag must be used, regardless of whether they are public, protected, or private.  This can be simply done by positioning the cursor on an empty line above the statement you wish to comment and typing ‘///’.  The VS .NET editor will automatically turn this into a correctly structured <pre><summary></pre> block, and will add <pre><param></pre> tags also if the statement is a method and has parameters.
+For all classes, types, enums, and class members, a <code><summary></code> tag must be used, regardless of whether they are public, protected, or private.  This can be simply done by positioning the cursor on an empty line above the statement you wish to comment and typing ‘///’.  The VS .NET editor will automatically turn this into a correctly structured <code><summary></code> block, and will add <code><param></code> tags also if the statement is a method and has parameters.
 
-The <pre><remarks></pre> tag should be used in addition to the <pre><summary></pre> tag for any code that does not allow for brief description.  This can be combined with the <pre><example></pre> tag to demonstrate usage if helpful.
+The <code><remarks></code> tag should be used in addition to the <code><summary></code> tag for any code that does not allow for brief description.  This can be combined with the <code><example></code> tag to demonstrate usage if helpful.
 
-Any method that includes parameters in its signature must have a <pre><param></pre> tag for each parameter that describes their purpose.  
+Any method that includes parameters in its signature must have a <code><param></code> tag for each parameter that describes their purpose.  
 
-Any method that throws an exception must have an <pre><exception></pre> tag to describe the exception that can be thrown and why it would be thrown.  The cref attribute of this tag WILL be evaluated by the compiler, so should refer to the actual Exception class that will be thrown.
+Any method that throws an exception must have an <code><exception></code> tag to describe the exception that can be thrown and why it would be thrown.  The cref attribute of this tag WILL be evaluated by the compiler, so should refer to the actual Exception class that will be thrown.
 
 Any method with a return value must have a <returns> tag describing the return value.
 
@@ -829,32 +829,32 @@ Appendix A - XML Documentation Tags
 
 A list of recommended XML tags, with examples, includes:
 
-Tag: <pre><c></pre>
-This tag provides a mechanism to indicate that a fragment of text within a description should be set a special font such as that used for a block of code. (For lines of actual code, use <pre><code></pre>) 
+Tag: <code><c></code>
+This tag provides a mechanism to indicate that a fragment of text within a description should be set a special font such as that used for a block of code. (For lines of actual code, use <code><code></code>) 
 
 Syntax:
-<pre>
+<code>
 <c>text to be set like code</c>
-</pre>
+</code>
 Example:
-<pre>
+<code>
 /// <remarks>Class <c>Point</c> models a point in a two-d
 /// plane.</remarks>
 public class Point 
 {
   // …
 }
-</pre>
+</code>
 
-Tag: <pre><code></pre>
-This tag is used to set one or more lines of source code or program output in some special font. (For small code fragments in narrative, use <pre><c></pre>.)
+Tag: <code><code></code>
+This tag is used to set one or more lines of source code or program output in some special font. (For small code fragments in narrative, use <code><c></code>.)
 
 Syntax:
-<pre>
+<code>
 <code>source code or program output</code>
-</pre>
+</code>
 Example:
-<pre>
+<code>
 /// <summary>This method changes the point's location by
 /// the given x- and y-offsets.
 /// <example>For example:
@@ -870,32 +870,32 @@ public void Translate( int xOr, int yOr )
   X += xOr;
   Y += yOr;
 }	
-</pre>
+</code>
 
-Tag: <pre><example></pre>
-This tag allows example code within a comment, to specify how a method or other library member may be used. Ordinarily, this would also involve use of the tag <pre><code></pre> as well.
+Tag: <code><example></code>
+This tag allows example code within a comment, to specify how a method or other library member may be used. Ordinarily, this would also involve use of the tag <code><code></code> as well.
 
 Syntax:
-<pre>
+<code>
 <example>description</example>
-</pre>
+</code>
 Example:
 
-See<pre><code></pre> for an example.
+See<code><code></code> for an example.
 
 
-Tag: <pre><exception></pre>
+Tag: <code><exception></code>
 This tag provides a way to document the exceptions a method can throw.
 
 Syntax:
-<pre>
+<code>
 <exception cref="member">description</exception>
-</pre>
+</code>
 cref="member" – The name of a member. The documentation generator checks that the given member exists and translates member to the canonical element name in the documentation file. 
 description – A description of the circumstances in which the exception is thrown. 
 
 Example:
-<pre>
+<code>
 public class DataBaseOperations
 {
   /// <exception cref="MasterFileFormatCorruptException"> 
@@ -911,15 +911,15 @@ public class DataBaseOperations
     // …
   } 
 }
-</pre>
+</code>
 
-Tag: <pre><list></pre>
-This tag is used to create a list or table of items. It may contain a <pre><listheader></pre> block to define the heading row of either a table or definition list. (When defining a table, only an entry for term in the heading need be supplied.)
+Tag: <code><list></code>
+This tag is used to create a list or table of items. It may contain a <code><listheader></code> block to define the heading row of either a table or definition list. (When defining a table, only an entry for term in the heading need be supplied.)
 
-Each item in the list is specified with an <pre><item></pre> block. When creating a definition list, both term and description must be specified. However, for a table, bulleted list, or numbered list, only description need be specified.
+Each item in the list is specified with an <code><item></code> block. When creating a definition list, both term and description must be specified. However, for a table, bulleted list, or numbered list, only description need be specified.
 
 Syntax:
-<pre>
+<code>
 <list type="bullet" | "number" | "table">
 	<listheader>
 		<term>term</term>
@@ -935,14 +935,14 @@ Syntax:
 		<description>description</description>
 	</item>
 </list>
-</pre>
+</code>
 term - The term to define.
 description  - The definition of the term.
 
 Either an item in a bullet or numbered list, or the definition of a term. 
 
 Example:
-<pre>
+<code>
 public class MyClass
 {
   /// <remarks>Here is an example of a bulleted list:
@@ -960,18 +960,18 @@ public class MyClass
     // …
   }
 }
-</pre>
-Tag: <pre><para></pre>
-This tag is for use inside other tags, such as <pre><remarks></pre> or <pre><returns></pre>, and permits structure to be added to text.
+</code>
+Tag: <code><para></code>
+This tag is for use inside other tags, such as <code><remarks></code> or <code><returns></code>, and permits structure to be added to text.
 
 Syntax:
-<pre>
+<code>
 <para>content</para>
-</pre>
+</code>
 content - The text of the paragraph. 
 
 Example:
-<pre>
+<code>
 /// <summary>This is the entry point of the Point class 
 /// testing program.
 /// <para>This program tests each method and operator, 
@@ -984,19 +984,19 @@ public static void Main()
 {
   // …
 }
-</pre>
-Tag: <pre><param></pre>
+</code>
+Tag: <code><param></code>
 This tag is used to describe a parameter for a method, constructor, or indexer.
 
 Syntax:
-<pre>
+<code>
 <param name="name">description</param>
-</pre>
+</code>
 name - The name of the parameter.
 description - A description of the parameter. 
 
 Example:
-<pre>
+<code>
 /// <summary>This method changes the point's location to
 /// the given coordinates.
 /// </summary>
@@ -1007,19 +1007,19 @@ public void Move( int xOr, int yOr )
   X = xOr;
   Y = yOr;
 }
-</pre>
+</code>
 
-Tag: <pre><paramref></pre>
+Tag: <code><paramref></code>
 This tag is used to indicate that a word is a parameter. The documentation file can be processed to format this parameter in some distinct way.
 
 Syntax:
-<pre>
+<code>
 <paramref name="name"/>
-</pre>
+</code>
 name - The name of the parameter.
 
 Example:
-<pre>
+<code>
 /// <summary>This constructor initializes the new Point to
 ///	(<paramref name="xOr"/>, <paramref name="yOr"/>).
 /// </summary>
@@ -1030,59 +1030,59 @@ public Point( int xOr, int yOr )
   X = xOr;
   Y = yOr;
 }
-</pre>
+</code>
 
-Tag: <pre><permission></pre>
+Tag: <code><permission></code>
 This tag allows the security accessibility of a member to be documented. 
 
 Syntax:
-<pre>
+<code>
 <permission cref="member">description</permission>
-</pre> 
+</code> 
 cref="member" - The name of a member. The documentation generator checks that the given code element exists and translates member to the canonical element name in the documentation file.
 description - A description of the access to the member. 
 
 
 Example:
-<pre>
+<code>
 /// <permission cref="System.Security.PermissionSet">Everyone can
 /// access this method.</permission>
 public static void Test() 
 {
   // …
 }
-</pre>
+</code>
 
-Tag: <pre><remarks></pre>
-This tag is used to specify overview information about a type. (Use <pre><summary></pre> to describe the members of a type.)
+Tag: <code><remarks></code>
+This tag is used to specify overview information about a type. (Use <code><summary></code> to describe the members of a type.)
 
 Syntax:
-<pre>
+<code>
 <remarks>description</remarks>
-</pre>
+</code>
 description - The text of the remarks. 
 
 Example:
-<pre>
+<code>
 /// <remarks>Class <c>Point</c> models a point in a two-dimensional 
 /// plane.</remarks>
 public class Point 
 {
   // …
 }
-</pre>
+</code>
 
-Tag: <pre><returns></pre>
+Tag: <code><returns></code>
 This tag is used to describe the return value of a method.
 
 Syntax:
-<pre>
+<code>
 <returns>description</returns>
-<pre>
+<code>
 description -  A description of the return value. 
 
 Example:
-<pre>
+<code>
 /// <summary>Report a point's location as a string.</summary>
 /// <returns>A string representing a point's location, in the form 
 /// (x,y), without any leading, training, or embedded 
@@ -1092,19 +1092,19 @@ public override string ToString()
 {
   return "(" + X + "," + Y + ")";
 }
-</pre>
+</code>
 
-Tag: <pre><see></pre>
-This tag allows a link to be specified within text. (Use <pre><seealso><pre> to indicate text that is to appear in a See Also section.)
+Tag: <code><see></code>
+This tag allows a link to be specified within text. (Use <code><seealso><code> to indicate text that is to appear in a See Also section.)
 
 Syntax:
-<pre>
+<code>
 <see cref="member"/>
-</pre>
+</code>
 cref="member" - The name of a member. The documentation generator checks that the given code element exists and passes member to the element name in the documentation file.
 
 Example:
-<pre>
+<code>
 /// <summary>This method changes the point's location to
 /// the given coordinates.
 /// </summary>
@@ -1123,19 +1123,19 @@ public void Translate( int xOr, int yOr )
   X += xOr;
   Y += yOr;
 }
-</pre>
+</code>
 
-Tag: <pre><seealso></pre>
+Tag: <code><seealso></code>
 This tag allows an entry to be generated for the See Also section. (Use <see> to specify a link from within text.)
 
 Syntax:
-<pre>
+<code>
 <seealso cref="member"/>
-</pre>
+</code>
 cref="member" - The name of a member. The documentation generator checks that the given code element exists and passes member to the element name in the documentation file.
 
 Example:
-<pre>
+<code>
 /// <summary>This method determines whether two Points have the 
 /// same location.
 /// </summary>
@@ -1145,51 +1145,51 @@ public override bool Equals( object o )
 {
   // …
 }
-</pre>
+</code>
 
-Tag: <pre><summary></pre>
-This tag can be used to describe a member for a type. (Use <pre><remarks></pre> to describe the type itself.)
+Tag: <code><summary></code>
+This tag can be used to describe a member for a type. (Use <code><remarks></code> to describe the type itself.)
 
 Syntax:
-<pre>
+<code>
 <summary>description</summary>
-</pre>
+</code>
 description - A summary of the member. 
 
 Example:
-<pre>
+<code>
 /// <summary>This constructor initializes the new Point to 
 /// ( 0, 0 ).
 /// </summary>
 public Point() : this( 0, 0 ) 
 {
 }
-</pre>
+</code>
 
-Tag: <pre><value></pre>
+Tag: <code><value></code>
 This tag allows a property to be described.
 
 Syntax:
-<pre>
+<code>
 <value>property description</value>
-</pre>
+</code>
 property description - A description for the property. 
 
 Example:
-<pre>
+<code>
 /// <value>Property <c>X</c> represents the point's x-coordinate.</value>
 public int X
 {
   get { return x; }
   set { x = value; }
 }
-</pre>
+</code>
 
-Tag: <pre><include></pre>
+Tag: <code><include></code>
 This tag is used to reference external files. The file attribute is the name of the file using relative or fully qualified paths. The include file itself in an XML document that holds XML Comments. The path attribute is an XPath statement that points to the parent element of the XML comments in the external document.
 
 Example:
-<pre>
+<code>
 /// <include file=’MyXMLCommentFile.xml’
 /// path=’doc/members/member[@name=”T:MyExampleClass”]/*’/>
 public class MyExampleClass
@@ -1201,4 +1201,4 @@ public class MyExampleClass
     return returnThis;
   }
 }
-</pre>
+</code>
