@@ -425,7 +425,7 @@ Wherever possible try to initialize local variables as soon as they are declared
 
 For example:
 <pre>
-	string mLastName = string.Empty;
+string mLastName = string.Empty;
 </pre>
 Or
 <pre>
