@@ -87,8 +87,8 @@ Instead modern standards call for names that denote usage rather than type.  In 
 
 One exception to this rule is UI code. All fields and variable names that contain UI elements such as a button should be suffixed with their type name without abbreviations. For example:
 
-<code>System.Windows.Forms.Button cancelButton;</code>
-<code>System.Windows.Forms.TextBox firstNameTextBox;</code>
+<pre>System.Windows.Forms.Button cancelButton;
+System.Windows.Forms.TextBox firstNameTextBox;</pre>
 
 ====Capitalization Styles====
 =====Pascal Casing=====
@@ -102,9 +102,9 @@ For Example:
 <pre>
 public class Math
 {
-public const PI = ...
-public const E = ...
-public const FeigenBaumNumber = ...
+    public const PI = ...
+    public const E = ...
+    public const FeigenBaumNumber = ...
 }
 </pre>
 ====Naming Guidelines====
@@ -112,6 +112,7 @@ public const FeigenBaumNumber = ...
 *Class names must be nouns or noun phrases.
 *Use Pascal Casing.
 *Do not use any class prefix.
+
 =====Interface Naming Guidelines=====
 *Name interfaces with nouns or noun phrases or adjectives describing behavior. (Example IComponent or IEnumberable)
 *Use Pascal Casing.
@@ -145,19 +146,61 @@ public const FeigenBaumNumber = ...
 *Name event names that have a concept of pre and post using the present and past tense.
 *Consider naming events using a verb.  Consider using the “On” prefix, e.g., OnStart.
 =====Capitalization summary=====
-Type	Case	Notes
-Class/Struct	Pascal Casing	
-Interface	Pascal Casing	Start with I
-Enum values	Pascal Casing	
-Enum type	Pascal Casing	
-Events	Pascal Casing	
-Exception class	Pascal Casing	End with Exception
-Public Fields	Pascal Casing	
-Methods	Pascal Casing	
-Namespace	Pascal Casing	
-Property	Pascal Casing	
-Protected/Private Fields	Camel Casing	Start with “_” for class level
-Parameters/Local Variables 	Camel Casing	
+{| class="wikitable"style="color:#303030; margin: auto;" cellpadding="20"|align:center
+|+ style="caption-side:bottom; color:#0000CC;"|''Table 4.2. Package and File Naming Rules''
+|-
+! scope="col"|  Type
+! scope="col"| Case
+! scope="col"| Notes
+|-
+|Class/Struct	
+|Pascal Casing
+|
+|-	
+|Interface	
+|Pascal Casing	
+|Start with I
+|-
+|Enum values	
+|Pascal Casing
+|	
+|-
+|Enum type	
+|Pascal Casing
+|	
+|-
+|Events	
+|Pascal Casing	
+|
+|-
+|Exception class	
+|Pascal Casing	
+|End with Exception
+|-
+|Public Fields	
+|Pascal Casing	
+|
+|-
+|Methods	
+|Pascal Casing	
+|
+|-
+|Namespace	
+|Pascal Casing	
+|
+|-
+|Property	
+|Pascal Casing	
+|
+|-
+|Protected/Private Fields	
+|Camel Casing	
+|Start with “_” for class level
+|-
+|Parameters/Local Variables 	
+|Camel Casing
+|	
+|}
 
 ===Code Structure===
 ====Code Separation====
