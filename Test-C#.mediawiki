@@ -797,7 +797,7 @@ Tags fall into two categories:
 *Documentation items
 *Formatting/Referencing
 
-The first category contains tags like <pre><summary></pre>, <pre><param></pre> or <pre><exception></pre>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
+The first category contains tags like <pre><summary>, <param> or <exception></pre>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
 
 The latter category governs the layout of the documentation, using tags such as <pre><code></pre>, <pre><list></pre> or <pre><para></pre>.
 
