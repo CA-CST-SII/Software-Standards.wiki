@@ -799,7 +799,7 @@ Tags fall into two categories:
 
 The first category contains tags like <code><summary>, <param> or <exception></code>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
 
-The latter category governs the layout of the documentation, using tags such as <pre><code></pre>, <pre><list></pre> or <pre><para></pre>.
+The latter category governs the layout of the documentation, using tags such as <code><code>, <list> or <para></code>.
 
 For a more complete explanation of XML comments see the Microsoft .NET framework SDK documentation.
 
