@@ -824,4 +824,6 @@ In Visual Studio 2003 consider using the latest 2003 compatible GhostDoc Add-In 
 
 In Visual Studio 2005 consider using the latest 2005 compatible GhostDoc Add-In (1.9.2 as of this writing).
 
-There also exists Add-Ins for previewing your comments, such as QuickDocViewer.   
+There also exists Add-Ins for previewing your comments, such as QuickDocViewer. 
+
+Appendix A](https://github.com/CA-CST-SII/Software-Standards/wiki/Appendix-A)
