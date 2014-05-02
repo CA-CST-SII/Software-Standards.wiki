@@ -812,7 +812,7 @@ Any method that includes parameters in its signature must have a <code><param></
 
 Any method that throws an exception must have an <code><exception></code> tag to describe the exception that can be thrown and why it would be thrown.  The cref attribute of this tag WILL be evaluated by the compiler, so should refer to the actual Exception class that will be thrown.
 
-Any method with a return value must have a <returns> tag describing the return value.
+Any method with a return value must have a <code><remarks></code> tag describing the return value.
 
 Once XML documentation has been created, it is only truly useful if transforms are applied to make it readable.  A popular open source application called NDOC does a very good job of this.  NDOC can generate HTML or Windows based .chm help files.  As of the writing of this guide NDOC is available in at the DevSystemSoftware/ndoc share.
 
