@@ -147,7 +147,7 @@ public class Math
 *Consider naming events using a verb.  Consider using the “On” prefix, e.g., OnStart.
 =====Capitalization summary=====
 {| class="wikitable"style="color:#303030; margin: auto;" cellpadding="20"|align:center
-|+ style="caption-side:bottom; color:#0000CC;"|''Table 4.2. Package and File Naming Rules''
+|+ style="caption-side:bottom; color:#0000CC;"|''Table 4.2.4.10 4.2.4.10 Capitalization summary''
 |-
 ! scope="col"|  Type
 ! scope="col"| Case
@@ -252,18 +252,18 @@ Method example:
 Use:
 <pre>
 TestMethod();
-
+</pre>
 Or
-
+<pre>
 TestMethod( paramName1, paramName2, paramName3 );
 </pre>
 
 Don't use: 
 <pre>
 TestMethod(paramName1,paramName2,paramName3);
-
+</pre>
 Or
-
+<pre>
 TestMethod(paramName1, paramName2, paramName3);
 </pre>
 
@@ -277,9 +277,9 @@ for( int loopIndex = 0; loopIndex < 10; loopIndex++ )
 Don't use:
 <pre>
 for(int loopIndex=0; loopIndex<10; loopIndex++)
-
+</pre>
 Or
- 
+<pre> 
 for(int loopIndex=0;loopIndex<10;loopIndex++)
 </pre>
 
@@ -301,9 +301,9 @@ if( ( (printStatus & PrintError) != PrintError ) ||
 {
 	…
 }
-
+</pre>
 	Or
-
+<pre>
 if( ((printStatus & PrintError) != PrintError) ||
     ((printStatus & PrintBypass) == PrintBypass) )
 {
@@ -319,9 +319,9 @@ int someInt;
 Use:
 <pre>
 someInt = (int) someDouble;
-
+</pre>
 Or
-
+<pre>
 someInt = (int)someDouble;
 </pre>
 
@@ -353,9 +353,9 @@ Example of breaking up method calls:
 <pre>
 MethodCall( variableName1, variableName2, variableName3,
 	variableName4, variableName5 );
-
+</pre>
 Or
-
+<pre>
 MethodCall( variableName1, variableName2, variableName3,
             variableName4, variableName5 );
 </pre>
@@ -366,9 +366,9 @@ Use:
 <pre>
 someResult = a * b / ( c - g + f ) + 
 4 * z;
-
+</pre>
 Or
-
+<pre>
 someResult = a * b / ( c - g + f ) + 
       4 * z;
 </pre>
@@ -413,13 +413,13 @@ Wherever possible try to initialize local variables as soon as they are declared
 For example:
 <pre>
 	string mLastName = string.Empty;
-
+</pre>
 Or
-
+<pre>
 string lastName = curEmployee.LastName;
-
+</pre>
 Or
-
+<pre>
 double hoursWorked = timePeriod.Hours;
 </pre>
 
@@ -439,38 +439,38 @@ For example:
 <pre>
 class BoundedCounter : CounterBase, ICounter
 {
-int _upperBound;
-int _lowerBound;
-int _countStart;
+  int _upperBound;
+  int _lowerBound;
+  int _countStart;
 		
-public MySample( int countStart, int upperBound, 
-int lowerBound )
-{
-_countStart = countStart;
-_upperBound = upperBound;
-_lowerBound = lowerBound;
-}
+  public MySample( int countStart, int upperBound, 
+    int lowerBound )
+  {
+    _countStart = countStart;
+    _upperBound = upperBound;
+    _lowerBound = lowerBound;
+  }
 
-void Increment()
-{
+  void Increment()
+  {
 	if( _countStart < upperBound )
 	{
-CounterBase.Increment();
-			}
-}
+            CounterBase.Increment();
+	}
+  }
 
-void Decrement()
-{
+  void Decrement()
+  {
 	if( _countStart > lowerBound )
 	{
-// Call the base class decrement
-			}
-}
+           // Call the base class decrement
+	}
+  }
 
-void EmptyMethod()
-{
+  void EmptyMethod()
+  {
 	// How’d I end up here?
-}
+  }
 }
 </pre>
 For a brace placement example see the Brace Example.
@@ -481,14 +481,14 @@ The if, if-else and else-if else statements should be formatted as follows:
 <pre>
 if( condition )
 {
-DoSomething();
-...
+  DoSomething();
+  ...
 }
 
 if( condition )
 {
-DoSomething();
-...
+  DoSomething();
+  ...
 }
 else
 {
@@ -498,18 +498,18 @@ DoSomethingOther();
 
 if( condition )
 {
-DoSomething();
-...
+  DoSomething();
+  ...
 }
 else if( condition )
 {
-DoSomethingOther();
-...
+  DoSomethingOther();
+  ...
 }
 else
 {
-DoSomethingOtherAgain();
-...
+  DoSomethingOtherAgain();
+  ...
 }
 </pre>
 Note: Generally use brackets even if there is only one statement in condition.
@@ -519,7 +519,7 @@ A for statement should have following format:
 <pre>
 for( int loopIndex = 0; loopIndex < 5; ++ loopIndex )
 {
-...
+  ...
 }
 </pre>
 Or single lined (consider using a while statement instead):
@@ -531,16 +531,17 @@ A foreach should look like:
 <pre>
 foreach( int i in IntList )
 {
-...
+  ...
 }
 </pre>
 Note: Generally use brackets even if there is only one statement in the loop.
+
 =====Formatting  while/do-while Statements=====
 A while statement should be written as follows:
 <pre>
 while( condition )
 {
-...
+  ...
 }
 </pre>
 Note: Generally use brackets even if there is only one statement in the loop.
@@ -553,7 +554,7 @@ A do-while statement should have the following form:
 <pre>
 do
 {
-...
+  ...
 } 
 while( condition );
 </pre>
@@ -563,15 +564,15 @@ A switch statement should be of following form:
 <pre>
 switch( condition )
 {
-case A:
-...
-break;
-case B:
-...
-break;
-default:
-...
-break;
+  case A:
+    ...
+    break;
+  case B:
+    ...
+    break;
+  default:
+    ...
+    break;
 }
 </pre>
 
@@ -580,7 +581,7 @@ A try-catch statement should follow this form:
 <pre>
 try
 {
-...
+  ...
 }
 catch( Exception ) 
 {
@@ -593,26 +594,26 @@ Or
 <pre>
 try
 {
-...
+  ...
 }
 catch( Exception e )
 {
-...
+  ...
 }
 </pre>
 Or
 <pre>
 try
 {
-...
+  ...
 }
 catch( Exception e )
 {
-...
+  ...
 }
 finally
 {
-...
+  ...
 }
 </pre>
 ====Implementing Structure Standards====
@@ -636,7 +637,7 @@ Don’t use magic numbers, i.e. place constant numerical values directly into th
 <pre>
 public class MyMath
 {
-public const double PI = 3.14159...
+    public const double PI = 3.14159...
 }
 </pre>
 ==Code Examples==
@@ -644,41 +645,41 @@ public const double PI = 3.14159...
 <pre>
 namespace ShowMeTheBracket
 {
-public enum Test
-{
-TestMe,
-TestYou
-}
+    public enum Test
+    {
+        TestMe,
+        TestYou
+    }
 
-public class TestMeClass
-{
-Test _test;
+    public class TestMeClass
+    {
+        Test _test;
 
-public Test Test
-{
-get
-{
-return _test;
-}
+        public Test Test
+        {
+            get
+            {
+                return _test;
+            }
 
-set
-{
-_test = value;
-}
-}
+            set
+            {
+                _test = value;
+            }
+        }
 
-void DoSomething()
-{
-if( _test == Test.TestMe )
-{
-//...stuff gets done
-}
-else
-{
-//...other stuff gets done
-}
-}
-}
+        void DoSomething()
+        {
+            if( _test == Test.TestMe )
+            {
+                    //...stuff gets done
+            }
+            else
+            {
+                    //...other stuff gets done
+            }
+        }
+    }
 }
 </pre>
 Brackets should begin on a new line after:
