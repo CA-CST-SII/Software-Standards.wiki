@@ -1194,13 +1194,11 @@ Example:
 /// path=’doc/members/member[@name=”T:MyExampleClass”]/*’/>
 public class MyExampleClass
 {
-
   /// <include file=’MyXMLCommentFile.xml’
   /// path=’doc/members/member[@name=”M:MyExampleMethod”]/*’/>
   public string MyExampleMethod( string returnThis )
   {
     return returnThis;
   }
-
 }
 </pre>
