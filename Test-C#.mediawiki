@@ -96,7 +96,7 @@ System.Windows.Forms.TextBox firstNameTextBox;</pre>
 This convention capitalizes the first character of each word (e.g., <pre><code></pre>StandardsAndGuidelines</code>).
 
 =====Camel Casing=====
-This convention capitalizes the first character of each word except the first one (e.g. <pre><code></pre>standardsAndGuidelines</code>).
+This convention capitalizes the first character of each word except the first one (e.g. <code>standardsAndGuidelines</code>).
 
 =====Upper case=====
 Only use all upper case for identifiers if it consists of an abbreviation or acronym that is only a few characters long.  Longer identifiers should use Pascal Casing instead.
