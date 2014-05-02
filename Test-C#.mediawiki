@@ -93,7 +93,7 @@ System.Windows.Forms.TextBox firstNameTextBox;</pre>
 
 ====Capitalization Styles====
 =====Pascal Casing=====
-This convention capitalizes the first character of each word (e.g., <pre>StandardsAndGuidelines</pre>).
+This convention capitalizes the first character of each word (e.g., <code>StandardsAndGuidelines</code>).
 
 =====Camel Casing=====
 This convention capitalizes the first character of each word except the first one (e.g. <code>standardsAndGuidelines</code>).
