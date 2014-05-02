@@ -694,25 +694,25 @@ Instead of:
 <pre>
 for( int i = 1; i < num; i++ )
 {
-meetsCriteria[i] = true;
+    meetsCriteria[i] = true;
 }
 			
 for( int i = 2; i < num / 2; i++ )
 {
-int j = i + i;
-while( j <= num )
-{
-meetsCriteria[j] = false;
-j += i;
-}
+    int j = i + i;
+    while( j <= num )
+    {
+        meetsCriteria[j] = false;
+        j += i;
+    }
 }
 	
 for( int i = 0; i < num; i++ )
 {
-if( meetsCriteria[i] )
-{
-Console.WriteLine( i + " meets criteria" );
-}
+    if( meetsCriteria[i] )
+    {
+        Console.WriteLine( i + " meets criteria" );
+    }
 }
 </pre>
 
@@ -721,27 +721,27 @@ Try intelligent naming:
 for( int primeCandidate = 1; primeCandidate < candidateLimit; 
 primeCandidate++ )
 {
-_isPrime[primeCandidate] = true;
+    _isPrime[primeCandidate] = true;
 }
 
 for( int factor = 2; factor < candidateLimit / 2; factor++ )
 {
-int factorableNumber = factor + factor;
+    int factorableNumber = factor + factor;
 
-while( factorableNumber <= candidateLimit )
-{
-_isPrime[factorableNumber] = false;
-factorableNumber += factor;
-}
+    while( factorableNumber <= candidateLimit )
+    {
+        _isPrime[factorableNumber] = false;
+        factorableNumber += factor;
+    }
 }
 
 for( int primeCandidate = 0; primeCandidate < candidateLimit; 
 primeCandidate++ )
 {
-if( _isPrime[primeCandidate] )
-{
-Console.WriteLine( primeCandidate + " is prime." );
-}
+    if( _isPrime[primeCandidate] )
+    {
+         Console.WriteLine( primeCandidate + " is prime." );
+    }
 }
 </pre>
 Note: Indexer variables are generally named i,j,k, etc.  But in cases like this, it may make sense to reconsider this rule.  In general, when the same counters or indexers are reused or can provide insight into the functionality, give them meaningful names.
@@ -756,10 +756,12 @@ Block comments should not be used above Constructors, Methods, and Properties.  
  */
 </pre>
 Lining up the asterisks and closing the comment block on a separate line will visually set the comment block off from code for the (human) reader.   Comment blocks are also useful for “commenting out” sections of code during development / debugging; however, functionality being deprecated should not be “commented out” and left in the source files.  Instead, rely on the source repository to retain historical functionality.
+
 ===Single-Line Comments===
 Single-line // comments should be used where subtle clarification is needed.  A rule of thumb is that the length of a comment should not exceed the length of the code being explained; and, with the exception of complex algorithms/business rules, the need for long comments is generally an indication of poorly named or structured source code.  Single-line comments may also be used to “comment out” code during development / debugging but, again, “commented out” code should not be left in the source files.
 
 When single-line comments are used as in-line, code documentation they must be indented to the same level as the code they are clarifying.  When using single-line comments to "comment out" code, place the // comment marks at the beginning of the line to enhance the visibility of commented out code.  
+
 ===XML Documentation Overview===
 In the .NET framework, Microsoft has introduced a documentation generation system based on XML comments. These comments are formally single line C# comments containing XML tags. They follow this pattern for single line comments:
 <pre>
@@ -780,9 +782,9 @@ Tags fall into two categories:
 *Documentation items
 *Formatting/Referencing
 
-The first category contains tags like <summary>, <param> or <exception>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
+The first category contains tags like <pre><summary>, <param> or <exception></pre>.  These represent items that are the elements of a program's API, which must be documented for the program to be useful to other programmers.  These tags usually have attributes such as name or cref as demonstrated in the multi-line example above.  The compiler checks these attributes, so they should be valid.
 
-The latter category governs the layout of the documentation, using tags such as "<code>", "<list>" or "<para>".
+The latter category governs the layout of the documentation, using tags such as <pre><code>, <list> or <para></pre>.
 
 For a more complete explanation of XML comments see the Microsoft .NET framework SDK documentation.
 
