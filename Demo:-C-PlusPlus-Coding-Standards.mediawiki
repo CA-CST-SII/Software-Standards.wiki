@@ -202,9 +202,9 @@ The following are examples of specifying a constant:
 const int Base_BiographicEnroll:UNASSIGNED_ID = -2;
 
 (Modify the example!)
-
+</pre>
 The following is an example of using enumeration to specify a group of related integer constants:
-
+<pre>
 	typedef enum {
 		EAST(0),
 		SOUTH(1),
