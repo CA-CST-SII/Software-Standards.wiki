@@ -733,5 +733,8 @@ The following coding guidelines assist with understandability, reliability, main
 #Never throw an exception from a destructor
 ===Code Example (Style)===
 Below is a one-page C++ coding styling standard quick reference using a sample class.
- 
-Figure 12-1. C++ coding style example
+<p align="center">
+[[https://cloud.githubusercontent.com/assets/6976295/2877797/468d0204-d453-11e3-87a0-553df7c53257.png]]
+</p><p align="center">
+Figure 12-1. C++ Coding Style Example
+</p> 
