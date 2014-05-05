@@ -78,7 +78,7 @@ To prevent complications involving multiple inclusions of header files, directly
 .
 .
 #endif 
-</pre
+</pre>
 <code><FILENAME>_H</code> must be a unique definition among all the source files compiled. 
 
 ====Global Variables====
