@@ -107,7 +107,7 @@ The programmer is expected to detect any errors which are likely to be caused by
 This section contains naming conventions that apply.  Do not change existing applications since there will be large impact to the existing software. This means new code in the middle of an existing file must follow new guidelines as much as possible without disrupting the existing code.  However, new files within existing application must follow these new naming conventions.
 Meaningful names are important for maintaining understandable, high-quality code. Developers should take the time to choose names that are descriptive and unambiguous. 
 Except for user-defined constants, all identifier names should be written as a mix of upper and lower case letters. This coding standard uses the following rules for formatting identifier names:
-{| class="wikitable"style="color:#303030;" cellpadding="20"
+{|class="wikitable"style="color:#303030;" cellpadding="20"
 |+ style="caption-side:bottom; color:#0000CC;"|''Table 4 1. Formatting Identifier Names''
 |-
 ! scope="col"| Identifier Type	
@@ -115,7 +115,8 @@ Except for user-defined constants, all identifier names should be written as a m
 ! scope="col"| Example
 |-
 | Variables	
-|*Variables are in mixed case with a lowercase first letter. Internal words start with capital letters. 
+|*Variables are in mixed case with a lowercase first letter. 
+Internal words start with capital letters. 
 *Variable types should have the following prefix:
 **integer - ‘i’
 **long - ‘l’ (lower case L)
@@ -149,7 +150,8 @@ private:
 | Classes 	
 | Class names should be nouns, in mixed case with the first letter of each internal word capitalized. Try to keep your class names simple and descriptive. Use whole words; avoid acronyms and abbreviations (unless the abbreviation is much more widely used than the long form, such as URL or HTML).  Acronym should be capitalized.	
 | <pre>class ReqReqDAO {};
-class ResReqHome {};</pre> 
+class ResReqHome {};</pre>
+|- 
 | Constants (user defined)	
 | Capitalize all letters in each word.
 Use underscores in lieu of spaces.
