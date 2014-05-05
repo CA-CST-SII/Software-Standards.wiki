@@ -156,7 +156,8 @@ class ResReqHome {};</pre>
 | Capitalize all letters in each word.
 Use underscores in lieu of spaces.
 Constant variables constructed with multiple words should use an underscore to distinguish each word; as compared to the standard variable which uses mixed case character to distinguished multiple words from a variable name.	
-| <pre>static const int MIN_WIDTH = 4;</pre> 
+| <pre>static const int MIN_WIDTH = 4;</pre>
+|- 
 | Methods 	
 | Methods should be verbs, in mixed case with the first letter lowercase, with the first letter of each internal word capitalized. Variables should be public only at last resort; getters and setters should be preferred.	
 |<pre>getCustomerData();
