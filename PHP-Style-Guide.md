@@ -11,35 +11,39 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 * 	"PHPDoc" is a section of documentation which provides information on several aspects of a "Structural Element".
 It is important to note that the PHPDoc and the DocBlock are two separate entities. The DocBlock is the combination of a DocComment, which is a type of comment, and a PHPDoc entity. It is the PHPDoc entity that contains the syntax as described in chapter 5 such as the description and tags.
 * 	"Structural Element" is a collection of Programming Constructs which SHOULD be preceded by a DocBlock. The collection contains the following constructs:
---*	file
 
--*	require(_once)
+  *	file
+  *	require(_once)
+  *	include(_once)
+  *	class
+  *	interface
+  *	trait
+  *	function (including methods)
+  *	property
+  *	constant
+  *	variables, both local and global scope.
 
-**	include(_once)
-**	class
-**	interface
-**	trait
-**	function (including methods)
-**	property
-**	constant
-**	variables, both local and global scope.
 It is RECOMMENDED to precede a "Structural Element" with a DocBlock with its definition and not with each usage. It is common practice to have the DocBlock precede a Structural Element but it MAY also be separated by a an empty line.
+
 Example:
-/** @var int $int This is a counter. */ $int = 0;   // there should be no docblock here $int++;
+pre /  * @var int $int This is a counter. */ $int = 0;   // there should be no docblock here $int++;
+
 or
-  /**    * This class acts as an example on where to position a DocBlock.    */   class Foo   {       /** @var string|null $title contains a title for the Foo with a max. length of 24 characters */       protected $title = null;         /**        * Sets a single-line title.        *        * @param string $title A text with a maximum of 24 characters.        *        * @return void        */       public function setTitle($title)       {           // there should be no docblock here           $this->title = $title;       }   }
+pre /  *    * This class acts as an example on where to position a DocBlock.    */   class Foo   {       /  * @var string|null $title contains a title for the Foo with a max. length of 24 characters */       protected $title = null;         /  *        * Sets a single-line title.        *        * @param string $title A text with a maximum of 24 characters.        *        * @return void        */       public function setTitle($title)       {           // there should be no docblock here           $this->title = $title;       }   }
+
 An example of use that falls beyond the scope of this Standard is to document the variable in a foreach explicitly; several IDEs use this information to assist their auto-completion functionality.
+
 This Standard does not cover this specific instance as a foreach statement is not considered to be a "Structural Element" but a Control Flow statement.
-/** @var \Sqlite3 $sqlite */ foreach($connections as $sqlite) {     // there should be no docblock here     $sqlite->open('/my/database/path');     <...> }
+pre /  * @var \Sqlite3 $sqlite */ foreach($connections as $sqlite) {     // there should be no docblock here     $sqlite->open('/my/database/path');     <...> }
 •	"DocComment" is a special type of comment which MUST
-o	start with the character sequence /** followed by a whitespace character
+o	start with the character sequence /  * followed by a whitespace character
 o	end with */ and
 o	have zero or more lines in between.
 In case a DocComment spans multiple lines then every line MUST start with an asterisk (*) that SHOULD be aligned with the first asterisk of the opening clause.
 Single line example:
-/** <...> */
+/  * <...> */
 Multiline example:
-  /**    * <...>    */
+  /  *    * <...>    */
 •	"DocBlock" is a "DocComment" containing a single "PHPDoc" structure and represents the basic in-source representation.
 •	"Tag" is a single piece of meta information regarding a "Structural Element" or a component thereof.
 •	"Inline PHPDoc" is a "PHPDoc" that is related to a "Tag" instead of a "Structural element". It replaces the description part of the "Tag".
@@ -57,9 +61,9 @@ A FQSEN has the following ABNF definition:
 An exception to this principle is the File-level DocBlock which MUST be placed at the top of a PHP source code file as the first DocBlock in a file.
 To prevent ambiguity when a Structural Element comes directly after a File-level DocBlock MUST that element have its own DocBlock in addition to the File-level DocBlock.
 Example of a valid File-level DocBlock:
-<?php /**  * This is a file-level DocBlock  */  /**  * This is a class DocBlock  */ class MyClass { } 
+<?php /  *  * This is a file-level DocBlock  */  /  *  * This is a class DocBlock  */ class MyClass { } 
 Example of an invalid File-level DocBlock
-<?php /**  * This is a class DocBlock  */ class MyClass { } 
+<?php /  *  * This is a class DocBlock  */ class MyClass { } 
 5. The PHPDoc Format
 The PHPDoc format has the following ABNF definition:
 PHPDoc             = [summary] [description] [tags] inline-phpdoc      = "{" *SP PHPDoc *SP "}" summary            = *CHAR ("." 1*CRLF / 2*CRLF) description        = 1*(CHAR / inline-tag) 1*CRLF ; any amount of characters                                                  ; with inline tags inside tags               = *(tag 1*CRLF) inline-tag         = "{" tag "}" tag                = "@" tag-name [":" tag-specialization] [tag-details] tag-name           = (ALPHA / "\") *(ALPHA / DIGIT / "\" / "-" / "_") tag-specialization = 1*(ALPHA / DIGIT / "-") tag-details        = *SP (SP tag-description / tag-signature / inline-phpdoc) tag-description    = 1*(CHAR / CRLF) tag-signature      = "(" *tag-argument ")" tag-argument       = *SP 1*CHAR [","] *SP 
@@ -86,7 +90,7 @@ For example:
 The above tag consists of a name ('param') and meta-data ('string $argument1 This is a parameter.') where the meta-data is split into a "Type" ('string'), variable name ('$argument') and description ('This is a parameter.').
 The description of a tag MUST support Markdown as a formatting language. Due to the nature of Markdown it is legal to start the description of the tag on the same or the subsequent line and interpret it in the same way.
 So the following tags are semantically identical:
-/**  * @var string This is a description.  * @var string This is a  *    description.  * @var string  *    This is a description.  */ 
+/  *  * @var string This is a description.  * @var string This is a  *    description.  * @var string  *    This is a description.  */ 
 A variation of this is where, instead of a description, a tag signature is used; in most cases the tag will in fact be an "Annotation". The tag signature is able to provide the annotation with parameters regarding its operation.
 If a tag signature is present then there MUST NOT be a description present in the same tag.
 The meta-data supplied by tags could result in a change of actual runtime behavior of the succeeding "Structural Element", in which case the term "Annotation" is commonly used instead of "Tag".
@@ -121,22 +125,22 @@ The contents of a signature are to be determined by the tag type (as described i
 Specific Tags MAY have an "Inline PHPDoc" section at the end of the "Tag" definition. An "Inline PHPDoc" is a "PHPDoc" element enclosed in braces and is only present at the end of a "Tag" sequence, unless specified otherwise in a "Tag" definition. The "Inline PHPDoc" element MUST replace any description that COULD have been provided.
 An example is the @method tag. This tag can be augmented using an "Inline PHPDoc" to provide additional information regarding the parameters, return value or any other tag supported by functions and methods.
 An example of this is:
-/**  * @method integer MyMagicMethod(string $argument1) {  *     This is the summary for MyMagicMethod.  *  *     @param string $argument1 Description for argument 1.  *  *     @return integer  * }  */ class MyMagicClass {     ... }
+/  *  * @method integer MyMagicMethod(string $argument1) {  *     This is the summary for MyMagicMethod.  *  *     @param string $argument1 Description for argument 1.  *  *     @return integer  * }  */ class MyMagicClass {     ... }
 In this example is described how the @method tag for the Magic Method MyMagicMethod has a complete PHPDoc definition associated with it. In this definition all constraints, constructs and tags that apply to a normal usage of PHPDoc also apply.
 The meaning of an "Inline PHPDoc" element differs based on the context in which it is provided. In the example above the "Inline PHPDoc" provides a regular PHPDoc definition as would precede a method.
 To prevent confusion regarding the function of "Inline PHPDoc" elements MUST their usage be restricted to tags and locations that are documented.
 5.5. Examples
 The following examples serve to illustrate the basic use of DocBlocks; it is advised to read through the list of tags in chapter 8.
 A complete example could look like the following example:
-/**  * This is a Summary.  *  * This is a Description. It may span multiple lines  * or contain 'code' examples using the _Markdown_ markup  * language.  *  * @see Markdown  *  * @param int        $parameter1 A parameter description.  * @param \Exception $e          Another parameter description.  *  * @\Doctrine\Orm\Mapper\Entity()  *  * @return string  */ function test($parameter1, $e) {     ... }
+/  *  * This is a Summary.  *  * This is a Description. It may span multiple lines  * or contain 'code' examples using the _Markdown_ markup  * language.  *  * @see Markdown  *  * @param int        $parameter1 A parameter description.  * @param \Exception $e          Another parameter description.  *  * @\Doctrine\Orm\Mapper\Entity()  *  * @return string  */ function test($parameter1, $e) {     ... }
 It is also allowed to omit the Description:
-/**  * This is a Summary.  *  * @see Markdown  *  * @param int        $parameter1 A parameter description.  * @param \Exception $parameter2 Another parameter description.  *  * @\Doctrine\Orm\Mapper\Entity()  *  * @return string  */ function test($parameter1, $parameter2) { }
+/  *  * This is a Summary.  *  * @see Markdown  *  * @param int        $parameter1 A parameter description.  * @param \Exception $parameter2 Another parameter description.  *  * @\Doctrine\Orm\Mapper\Entity()  *  * @return string  */ function test($parameter1, $parameter2) { }
 Or even omit the tags section as well (though in the following example is not encouraged as you are missing information on the parameters and return value):
-/**  * This is a Summary.  */ function test($parameter1, $parameter2) { }
+/  *  * This is a Summary.  */ function test($parameter1, $parameter2) { }
 A DocBlock may also span a single line as shown in the following example.
-/** @var \ArrayObject $array */ public $array = null;
+/  * @var \ArrayObject $array */ public $array = null;
 Some tags may even feature an "Inline PHPDoc" as shown in the following example.
-/**  * @method integer MyMagicMethod(string $argument1) {  *     This is the summary for MyMagicMethod.  *  *     @param string $argument1 Description for argument 1.  *  *     @return integer  * }  */ class MyMagicClass {     ... }
+/  *  * @method integer MyMagicMethod(string $argument1) {  *     This is the summary for MyMagicMethod.  *  *     @param string $argument1 Description for argument 1.  *  *     @return integer  * }  */ class MyMagicClass {     ... }
 6. Inheritance
 PHPDoc's also have the ability to inherit information when the succeeding "Structural Element" has a super-element (such as a super-class or a method with the same name in a super-class or implemented in a super-interface).
 Every "Structural Element" MUST inherit the following PHPDoc parts by default:
@@ -159,7 +163,7 @@ A class or interface SHOULD inherit the following deprecated tags if supplied:
 •	@subpackage
 The @subpackage MUST NOT be inherited if the @package name of the super-class (or interface) is not the same as the @package of the child class (or interface).
 Example:
-/**  * @package    Framework  * @subpackage Controllers  */ class Framework_ActionController {     <...> }  /**  * @package My  * class My_ActionController extends Framework_ActionController {     <...> }
+/  *  * @package    Framework  * @subpackage Controllers  */ class Framework_ActionController {     <...> }  /  *  * @package My  * class My_ActionController extends Framework_ActionController {     <...> }
 In the example above the My_ActionController MUST NOT inherit the subpackage Controllers.
 6.2. Function Or Method
 In addition to the inherited descriptions and tags as defined in this chapter's root, a function or method in a class or interface MUST inherit the following tags:
@@ -174,7 +178,7 @@ The structure of a hash may be described using an "Inline PHPDoc" as part of a @
 In either case each element of the hash is denoted with a @var declaration in the "Inline PHPDoc". Using this tag it is possible to indicate type, name and purpose of the element.
 Please note that the variable name part of the @var tag still needs to be preceded by a dollar sign for readability and parsability of the tag.
 Example:
-/**  * Initializes this class with the given options.  *  * @param array $options {  *     @var boolean $required Whether this element is required  *     @var string  $label    The display name for this element  * }  */ public function __construct(array $options = array()) {     <...> }
+/  *  * Initializes this class with the given options.  *  * @param array $options {  *     @var boolean $required Whether this element is required  *     @var string  $label    The display name for this element  * }  */ public function __construct(array $options = array()) {     <...> }
 As @struct declaration
 In some cases a hash should be documented multiple times in the same class. For these purposes you COULD declare it as a 'virtual' "Structural Element" using the @struct tag in the declaration of a Class or Interface.
 It is RECOMMENDED to use native language constructs in these situations, such as a class.
@@ -189,7 +193,7 @@ Description
 The @api tag represents those "Structural Elements" with a public visibility which are intended to be the public API components for a library or framework. Other "Structural Elements" with a public visibility serve to support the internal structure and are not recommended to be used by the consumer.
 The exact meaning of "Structural Elements" tagged with @api MAY differ per project. It is however RECOMMENDED that all tagged "Structural Elements" SHOULD NOT change after publication unless the new version is tagged as breaking Backwards Compatibility.
 Examples
-/**  * This method will not change until a major release.  *  * @api  *  * @return void  */ function showVersion() {    <...> }
+/  *  * This method will not change until a major release.  *  * @api  *  * @return void  */ function showVersion() {    <...> }
 8.2. @author
 The @author tag is used to document the author of any "Structural Element".
 Syntax
@@ -197,7 +201,7 @@ Syntax
 Description
 The @author tag can be used to indicate who has created a "Structural Element" or has made significant modifications to it. This tag MAY also contain an e-mail address. If an e-mail address is provided it MUST follow the author's name and be contained in chevrons, or angle brackets, and MUST adhere to the syntax defined in RFC 2822.
 Examples
-/**  * @author My Name  * @author My Name <my.name@example.com>  */
+/  *  * @author My Name  * @author My Name <my.name@example.com>  */
 8.3. @category [deprecated]
 The @category tag is used to organize groups of packages together but is deprecated in favour of occupying the top-level with the @package tag. As such, usage of this tag is NOT RECOMMENDED.
 Syntax
@@ -208,7 +212,7 @@ This was necessary since the @package tag as defined in the original Standard di
 Please see the documentation for @package for details of its usage.
 This tag MUST NOT occur more than once in a "DocBlock".
 Examples
-/**  * File-Level DocBlock  *  * @category MyCategory  * @package  MyPackage  */
+/  *  * File-Level DocBlock  *  * @category MyCategory  * @package  MyPackage  */
 8.4. @copyright
 The @copyright tag is used to document the copyright information of any "Structural element".
 Syntax
@@ -217,7 +221,7 @@ Description
 The @copyright tag defines who holds the copyright over the "Structural Element". The copyright indicated with this tag applies to the "Structural Element" to which it applies and all child elements unless otherwise noted.
 The format of the description is governed by the coding standard of each individual project. It is RECOMMENDED to mention the year or years which are covered by this copyright and the organization involved.
 Examples
-/**  * @copyright 1997-2005 The PHP Group  */
+/  *  * @copyright 1997-2005 The PHP Group  */
 8.5. @deprecated
 The @deprecated tag is used to indicate which 'Structural elements' are deprecated and are to be removed in a future version.
 Syntax
@@ -233,7 +237,7 @@ The 'starting version' MAY be omitted. In this case, the 'ending version' MUST b
 This tag MAY provide an additional description stating why the associated element is deprecated.
 If the associated element is superseded by another it is RECOMMENDED to add a @see tag in the same 'PHPDoc' pointing to the new element.
 Examples
-/**  * @deprecated  *  * @deprecated 1.0.0:2.0.0  * @see \New\Recommended::method()  *  * @deprecated 1.0.0  *  * @deprecated :2.0.0  *  * @deprecated No longer used by internal code and not recommended.  *  * @deprecated 1.0.0 No longer used by internal code and not recommended.  */
+/  *  * @deprecated  *  * @deprecated 1.0.0:2.0.0  * @see \New\Recommended::method()  *  * @deprecated 1.0.0  *  * @deprecated :2.0.0  *  * @deprecated No longer used by internal code and not recommended.  *  * @deprecated 1.0.0 No longer used by internal code and not recommended.  */
 8.6. @example
 The @example tag is used to link to an external source code file which contains an example of use for the current "Structural element". An inline variant exists with which code from an example file can be shown inline with the Description.
 Syntax
@@ -253,7 +257,7 @@ The rules as described above also apply to the inline tags. The inline tag has 2
 The start and end argument may be omitted but the ellipsis should remain in case either is used to give a clear visual indication. The same rules as specified with the substr function of PHP are in effect with regards to the start and end limit.
 A consuming application MAY choose to support the limit format as used in the previous standard but it is deprecated per this PSR. The previous syntax was: {@example [URI] [] []} and did not support the same rules as the substr function.
 Examples
-/**  * Counts the number of items.  * {@example http://example.com/foo-inline.https:2..8}  *  * @example http://example.com/foo.phps  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
+/  *  * Counts the number of items.  * {@example http://example.com/foo-inline.https:2..8}  *  * @example http://example.com/foo.phps  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
 8.7. @global
 TODO: The definition of this item should be discussed and whether it may or may not be superceded in part or in whole by the @var tag.
 The @global tag is used to denote a global variable or its usage.
@@ -281,7 +285,7 @@ When generating documentation from PHPDoc comments it is RECOMMENDED to hide the
 An additional use of @internal is to add internal comments or additional description text inline to the Description. This may be done, for example, to withhold certain business-critical or confusing information when generating documentation from the source code of this piece of software.
 Examples
 Mark the count function as being internal to this project:
-/**  * @internal  *  * @return integer Indicates the number of items.  */ function count() {     <...> }  /**  * Counts the number of Foo.  *  * {@internal Silently adds one extra Foo to compensate for lack of Foo }}  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
+/  *  * @internal  *  * @return integer Indicates the number of items.  */ function count() {     <...> }  /  *  * Counts the number of Foo.  *  * {@internal Silently adds one extra Foo to compensate for lack of Foo }}  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
 8.9. @license
 The @license tag is used to indicate which license is applicable for the associated 'Structural Elements'.
 Syntax
@@ -293,7 +297,7 @@ The second parameter MAY be the official name of the applicable license.
 It is RECOMMENDED to only specify an 'SPDX identifier' and to apply @license tags to file-level 'PHPDoc' only, since multiple varying licenses within a single file may cause confusion with regard to which license applies at which time.
 In case multiple licenses apply, there MUST be one @license tag per applicable license.
 Examples
-/**  * @license MIT  *  * @license GPL-2.0+  *  * @license http://www.spdx.org/licenses/MIT MIT License  */
+/  *  * @license MIT  *  * @license GPL-2.0+  *  * @license http://www.spdx.org/licenses/MIT MIT License  */
 8.10. @link [deprecated]
 This tag is deprecated in favor of the @see tag, which since this specification may relate to URIs.
 The @link tag indicates a custom relation between the associated "Structural Element" and a website, which is identified by an absolute URI.
@@ -306,7 +310,7 @@ The @link tag can be used to define a relation, or link, between the "Structural
 The URI MUST be complete and welformed as specified in RFC 2396.
 The @link tag MAY have a description appended to indicate the type of relation defined by this occurrence.
 Examples
-/**  * @link http://example.com/my/bar Documentation of Foo.  *  * @return integer Indicates the number of items.  */ function count() {     <...> }  /**  * This method counts the occurrences of Foo.  *  * When no more Foo ({@link http://example.com/my/bar}) are given this  * function will add one as there must always be one Foo.  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
+/  *  * @link http://example.com/my/bar Documentation of Foo.  *  * @return integer Indicates the number of items.  */ function count() {     <...> }  /  *  * This method counts the occurrences of Foo.  *  * When no more Foo ({@link http://example.com/my/bar}) are given this  * function will add one as there must always be one Foo.  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
 8.11. @method
 The @method allows a class to know which 'magic' methods are callable.
 Syntax
@@ -318,7 +322,7 @@ The @method tag allows the author to communicate the type of the arguments and r
 When the intended method does not have a return value then the return type MAY be omitted; in which case 'void' is implied.
 @method tags MUST NOT be used in a PHPDoc that is not associated with a class or interface.
 Examples
-class Parent {     public function __call()     {         <...>     } }  /**  * @method string getString()  * @method void setInteger(integer $integer)  * @method setString(integer $integer)  */ class Child extends Parent {     <...> }
+class Parent {     public function __call()     {         <...>     } }  /  *  * @method string getString()  * @method void setInteger(integer $integer)  * @method setString(integer $integer)  */ class Child extends Parent {     <...> }
 8.12. @package
 The @package tag is used to categorize "Structural Elements" into logical subdivisions.
 Syntax
@@ -336,7 +340,7 @@ o	requires and includes
 2.	If the @package is defined in a namespace-level or class-level DocBlock then the package applies to that namespace, class or interface and their contained elements. This means that a function which is contained in a namespace with the @package tag assumes that package.
 This tag MUST NOT occur more than once in a "DocBlock".
 Examples
-/**  * @package PSR\Documentation\API  */
+/  *  * @package PSR\Documentation\API  */
 8.13. @param
 The @param tag is used to document a single parameter of a function or method.
 Syntax
@@ -347,9 +351,9 @@ The @param tag MAY have a multi-line description and does not need explicit deli
 It is RECOMMENDED when documenting to use this tag with every function and method. Exceptions to this recommendation are:
 This tag MUST NOT occur more than once per parameter in a "PHPDoc" and is limited to "Structural Elements" of type method or function.
 Examples
-/**  * Counts the number of items in the provided array.  *  * @param mixed[] $array Array structure to count the elements of.  *  * @return int Returns the number of elements.  */ function count(array $items) {     <...> }
+/  *  * Counts the number of items in the provided array.  *  * @param mixed[] $array Array structure to count the elements of.  *  * @return int Returns the number of elements.  */ function count(array $items) {     <...> }
 The following example demonstrates the use of an "Inline PHPDoc" to document an option array with 2 elements: 'required' and 'label'.
-/**  * Initializes this class with the given options.  *  * @param array $options {  *     @var boolean $required Whether this element is required  *     @var string  $label    The display name for this element  * }  */ public function __construct(array $options = array()) {     <...> }
+/  *  * Initializes this class with the given options.  *  * @param array $options {  *     @var boolean $required Whether this element is required  *     @var string  $label    The display name for this element  * }  */ public function __construct(array $options = array()) {     <...> }
 8.14. @property
 The @property tag allows a class to know which 'magic' properties are present.
 Syntax
@@ -359,7 +363,7 @@ The @property tag is used in the situation where a class contains the __get() an
 An example of this is a child class whose parent has a __get(). The child knows which properties need to be present but relies on the parent class to use the __get() method to provide it. In this situation, the child class would have a @property tag for each magic property.
 @property tags MUST NOT be used in a "PHPDoc" that is not associated with a class or interface.
 Examples
-class Parent {     public function __get()     {         <...>     } }  /**  * @property string $myProperty  */ class Child extends Parent {     <...> }
+class Parent {     public function __get()     {         <...>     } }  /  *  * @property string $myProperty  */ class Child extends Parent {     <...> }
 8.15. @return
 The @return tag is used to document the return value of functions or methods.
 Syntax
@@ -371,7 +375,7 @@ It is RECOMMENDED to use this tag with every function and method. An exception t
 functions and methods without a return value: the @return tag MAY be omitted here, in which case an interpreter MUST interpret this as if @return void is provided.
 This tag MUST NOT occur more than once in a "DocBlock" and is limited to the "DocBlock" of a "Structural Element" of a method or function.
 Examples
-/**  * @return integer Indicates the number of items.  */ function count() {     <...> }  /**  * @return string|null The label's text or null if none provided.  */ function getLabel() {     <...> }
+/  *  * @return integer Indicates the number of items.  */ function count() {     <...> }  /  *  * @return string|null The label's text or null if none provided.  */ function getLabel() {     <...> }
 8.16. @see
 The @see tag indicates a reference from the associated "Structural Elements" to a website or other "Structural Elements".
 Syntax
@@ -382,7 +386,7 @@ When defining a reference to another "Structural Elements" you can refer to a sp
 A URI MUST be complete and well-formed as specified in RFC 2396.
 The @see tag SHOULD have a description to provide additional information regarding the relationship between the element and its target. Additionally, the @see tag MAY have a tag specialization to add further definition to this relationship.
 Examples
-/**  * @see number_of() :alias:  * @see MyClass::$items           For the property whose items are counted.  * @see MyClass::setItems()       To set the items for this collection.  * @see http://example.com/my/bar Documentation of Foo.  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
+/  *  * @see number_of() :alias:  * @see MyClass::$items           For the property whose items are counted.  * @see MyClass::setItems()       To set the items for this collection.  * @see http://example.com/my/bar Documentation of Foo.  *  * @return integer Indicates the number of items.  */ function count() {     <...> }
 8.17. @since
 The @since tag is used to denote when an element was introduced or modified, using some description of "versioning" to that element.
 Syntax
@@ -393,7 +397,7 @@ It is RECOMMENDED that the version matches a semantic version number (x.x.x) and
 This information can be used to generate a set of API Documentation where the consumer is informed which application version is necessary for a specific element.
 The @since tag SHOULD NOT be used to show the current version of an element, the @version tag MAY be used for that purpose.
 Examples
-/**  * This is Foo  * @version MyApp 2.1.7  * @since 2.0.0 introduced  */ class Foo {     /**      * Make a bar.      *      * @since 2.1.5 bar($arg1 = '', $arg2 = null)      *        introduced the optional $arg2      * @since 2.1.0 bar($arg1 = '')      *        introduced the optional $arg1      * @since 2.0.0 bar()      *        introduced new method bar()      */     public function bar($arg1 = '', $arg2 = null)     {         <...>     } }
+/  *  * This is Foo  * @version MyApp 2.1.7  * @since 2.0.0 introduced  */ class Foo {     /  *      * Make a bar.      *      * @since 2.1.5 bar($arg1 = '', $arg2 = null)      *        introduced the optional $arg2      * @since 2.1.0 bar($arg1 = '')      *        introduced the optional $arg1      * @since 2.0.0 bar()      *        introduced new method bar()      */     public function bar($arg1 = '', $arg2 = null)     {         <...>     } }
 8.18. @struct
 TODO: specify details TODO: determine whether this is a correct approach
 8.19. @subpackage [deprecated]
@@ -406,7 +410,7 @@ If, across the board, both logical and functional subdivisions are equal is it N
 The @subpackage tag MUST only be used in a specific series of DocBlocks, as is described in the documentation for the @package tag.
 This tag MUST accompany a @package tag and MUST NOT occur more than once per DocBlock.
 Examples
-/**  * @package PSR  * @subpackage Documentation\API  */
+/  *  * @package PSR  * @subpackage Documentation\API  */
 8.20. @throws
 The @throws tag is used to indicate whether "Structural Elements" throw a specific type of exception.
 Syntax
@@ -417,7 +421,7 @@ The type provided with this tag MUST represent an object of the class Exception 
 This tag is used to present in your documentation which error COULD occur and under which circumstances. It is RECOMMENDED to provide a description that describes the reason an exception is thrown.
 It is also RECOMMENDED that this tag occurs for every occurrence of an exception, even if it has the same type. By documenting every occurrence a detailed view is created and the consumer knows for which errors to check.
 Examples
-/**  * Counts the number of items in the provided array.  *  * @param mixed[] $array Array structure to count the elements of.  *  * @throws InvalidArgumentException if the provided argument is not of type  *     'array'.  *  * @return int Returns the number of elements.  */ function count($items) {     <...> }
+/  *  * Counts the number of items in the provided array.  *  * @param mixed[] $array Array structure to count the elements of.  *  * @throws InvalidArgumentException if the provided argument is not of type  *     'array'.  *  * @return int Returns the number of elements.  */ function count($items) {     <...> }
 8.21. @todo
 The @todo tag is used to indicate whether any development activities should still be executed on associated "Structural Elements".
 Syntax
@@ -425,7 +429,7 @@ Syntax
 Description
 The @todo tag is used to indicate that an activity surrounding the associated "Structural Elements" must still occur. Each tag MUST be accompanied by a description that communicates the intent of the original author; this could however be as short as providing an issue number.
 Examples
-/**  * Counts the number of items in the provided array.  *  * @todo add an array parameter to count  *  * @return int Returns the number of elements.  */ function count() {     <...> }
+/  *  * Counts the number of items in the provided array.  *  * @todo add an array parameter to count  *  * @return int Returns the number of elements.  */ function count() {     <...> }
 8.22. @typedef
 Allows the author to define a custom type composed of one or more types that may be augmented with key definitions, properties or methods.
 Syntax
@@ -472,8 +476,8 @@ Files that are contained in this project can be referred to by this tag. This ca
 This tag MUST NOT be used to indicate relations to elements outside of the system, so URLs are not usable. To indicate relations with outside elements the @see tag can be used.
 Applications consuming this tag, such as generators, are RECOMMENDED to provide a @used-by tag on the destination element. This can be used to provide a bi-directional experience and allow for static analysis.
 Examples
-/**  * @uses \SimpleXMLElement::__construct()  */ function initializeXml() {     <...> }
-/**  * @uses MyView.php  */ function executeMyView() {     <...> }
+/  *  * @uses \SimpleXMLElement::__construct()  */ function initializeXml() {     <...> }
+/  *  * @uses MyView.php  */ function executeMyView() {     <...> }
 8.24. @var
 You may use the @var tag to document the "Type" of the following "Structural Elements":
 •	Constants, both class and global scope
@@ -487,15 +491,15 @@ Each Constant or Property definition or Variable where the type is ambiguous or 
 The @var tag MUST contain the name of the element it documents. An exception to this is when property declarations only refer to a single property. In this case the name of the property MAY be omitted.
 This is used when compound statements are used to define a series of Constants or Properties. Such a compound statement can only have one DocBlock while several items are represented.
 Examples
-/** @var int $int This is a counter. */ $int = 0;  // there should be no docblock here $int++;
+/  * @var int $int This is a counter. */ $int = 0;  // there should be no docblock here $int++;
 Or:
-class Foo {   /** @var string|null Should contain a description */   protected $description = null;    public function setDescription($description)   {       // there should be no docblock here       $this->description = $description;   } }
+class Foo {   /  * @var string|null Should contain a description */   protected $description = null;    public function setDescription($description)   {       // there should be no docblock here       $this->description = $description;   } }
 Another example is to document the variable in a foreach explicitly; many IDEs use this information to help you with auto-completion:
-/** @var \Sqlite3 $sqlite */ foreach($connections as $sqlite) {     // there should be no docblock here     $sqlite->open('/my/database/path');     <...> }
+/  * @var \Sqlite3 $sqlite */ foreach($connections as $sqlite) {     // there should be no docblock here     $sqlite->open('/my/database/path');     <...> }
 Even compound statements may be documented:
-class Foo {   protected        /**        * @var string Should contain a description        */       $name,        /**        * @var string Should contain a description        */       $description;  }
+class Foo {   protected        /  *        * @var string Should contain a description        */       $name,        /  *        * @var string Should contain a description        */       $description;  }
 Or constants:
-class Foo {   const        /**        * @var string Should contain a description        */       MY_CONST1 = "1",        /**        * @var string Should contain a description        */       MY_CONST2 = "2";  }
+class Foo {   const        /  *        * @var string Should contain a description        */       MY_CONST1 = "1",        /  *        * @var string Should contain a description        */       MY_CONST2 = "2";  }
 8.25. @version
 The @version tag is used to denote some description of "versioning" to an element.
 Syntax
@@ -509,7 +513,7 @@ name-of-vcs: $vector$
 A description MAY be provided, for the purpose of communicating any additional version-specific information.
 The @version tag MAY NOT be used to show the last modified or introduction version of an element, the @since tag SHOULD be used for that purpose.
 Examples
-/**  * File for class Foo  * @version 2.1.7 MyApp  *          (this string denotes the application's overall version number)  * @version @package_version@  *          (this PEAR replacement keyword expands upon package installation)  * @version $Id$  *          (this CVS keyword expands to show the CVS file revision number)  */  /**  * This is Foo  */ class Foo {   <...> }
+/  *  * File for class Foo  * @version 2.1.7 MyApp  *          (this string denotes the application's overall version number)  * @version @package_version@  *          (this PEAR replacement keyword expands upon package installation)  * @version $Id$  *          (this CVS keyword expands to show the CVS file revision number)  */  /  *  * This is Foo  */ class Foo {   <...> }
 Appendix A. Types
 ABNF
 A Type has the following ABNF definition:
@@ -560,18 +564,18 @@ The following keywords are recognized by this PSR:
 9.	void, this type is commonly only used when defining the return type of a method or function.
 The basic definition is that the element indicated with this type does not contain a value and the user should not rely on any retrieved value.
 Example 1:
-/**  * @return void  */ function outputHello() {     echo 'Hello world'; }
+/  *  * @return void  */ function outputHello() {     echo 'Hello world'; }
 In the example above no return statement is specified and thus the return value is not determined.
 Example 2:
-/**  * @param boolean $hi when true 'Hello world' is echo-ed.  *  * @return void  */ function outputHello($quiet) {     if ($quiet} {         return;     }     echo 'Hello world'; }
+/  *  * @param boolean $hi when true 'Hello world' is echo-ed.  *  * @return void  */ function outputHello($quiet) {     if ($quiet} {         return;     }     echo 'Hello world'; }
 In this example the function contains a return statement without a given value. Because there is no actual value specified, this also qualifies as type void.
 10.	null, the element to which this type applies is a NULL value or, in technical terms, does not exist.
 A big difference compared to void is that this type is used in any situation where the described element may at any given time contain an explicit NULL value.
 Example 1:
-/**  * @return null  */ function foo() {     echo 'Hello world';     return null; }
+/  *  * @return null  */ function foo() {     echo 'Hello world';     return null; }
 This type is commonly used in conjunction with another type to indicate that it is possible that nothing is returned.
 Example 2:
-/**  * @param boolean $create_new When true returns a new stdClass.  *  * @return stdClass|null  */ function foo($create_new) {     if ($create_new) {         return new stdClass();     }     return null; }
+/  *  * @param boolean $create_new When true returns a new stdClass.  *  * @return stdClass|null  */ function foo($create_new) {     if ($create_new) {         return new stdClass();     }     return null; }
 11.	callable, the element to which this type applies is a pointer to a function call. This may be any type of callable as defined in the PHP manual about pseudo-types or the section on callable.
 12.	false or true, the element to which this type applies will have the value TRUE or FALSE. No other value will be returned from this element.
 13.	self, the element to which this type applies is of the same class as which the documented element is originally contained.
