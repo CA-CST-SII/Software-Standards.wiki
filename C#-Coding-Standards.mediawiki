@@ -1222,7 +1222,7 @@ public int X
 }
 </code>
 
-==Tag: <pre><include></pre>==
+==Tag:<include>==
 This tag is used to reference external files. The file attribute is the name of the file 
 
 using relative or fully qualified paths. The include file itself in an XML document that 
