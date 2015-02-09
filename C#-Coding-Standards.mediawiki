@@ -1156,7 +1156,7 @@ public void Translate( int xOr, int yOr )
 }
 </code>
 
-==Tag: <code><seealso></code>==
+==Tag: <pre><seealso></pre>==
 This tag allows an entry to be generated for the See Also section. (Use <code><see><code> to specify a 
 
 link from within text.)
@@ -1182,7 +1182,7 @@ public override bool Equals( object o )
 }
 </code>
 
-==Tag: <code><summary></code>==
+==Tag: <pre><summary></pre>==
 This tag can be used to describe a member for a type. (Use <code><remarks><code> to describe the type 
 
 itself.)
@@ -1222,7 +1222,7 @@ public int X
 }
 </code>
 
-==Tag: <code><include></code>==
+==Tag: <pre><include></pre>==
 This tag is used to reference external files. The file attribute is the name of the file 
 
 using relative or fully qualified paths. The include file itself in an XML document that 
