@@ -1156,7 +1156,7 @@ public void Translate( int xOr, int yOr )
 }
 </code>
 
-==Tag: <pre><seealso></pre>==
+==Tag: <code><seealso></code>==
 This tag allows an entry to be generated for the See Also section. (Use <code><see><code> to specify a 
 
 link from within text.)
