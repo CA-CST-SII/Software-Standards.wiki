@@ -1182,7 +1182,7 @@ public override bool Equals( object o )
 }
 </code>
 
-==Tag: <pre><summary></pre>==
+==Tag: <code><summary></code>==
 This tag can be used to describe a member for a type. (Use <code><remarks><code> to describe the type 
 
 itself.)
@@ -1222,7 +1222,7 @@ public int X
 }
 </code>
 
-==Tag:<include>==
+==Tag:<code><include></code>==
 This tag is used to reference external files. The file attribute is the name of the file 
 
 using relative or fully qualified paths. The include file itself in an XML document that 
