@@ -271,7 +271,7 @@ The following comments will appear before every method declaration in the header
  * @exception   name    description
  *
  */
-</pre
+</pre>
 Definition of Comments
 
 *@param
